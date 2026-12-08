@@ -82,7 +82,7 @@ def draw_boxes(tile: np.ndarray, rows: pd.DataFrame, color: tuple[int, int, int]
 def example_grid(examples: pd.DataFrame, matches: pd.DataFrame, images: Path, path: Path, per_row: int = 0) -> None:
     tiles = []
     for row in examples.itertuples():
-        image = cv2.imread(str(images / f"{row.stem}.jpg"))
+        image = cv2.imdecode(np.fromfile(images / f"{row.stem}.jpg", dtype=np.uint8), cv2.IMREAD_COLOR)
         tile, offset = crop_tile(image, np.array([row.x0, row.y0, row.x1, row.y1]))
         same_image = matches[matches.stem == row.stem]
         size = (image.shape[1], image.shape[0])
