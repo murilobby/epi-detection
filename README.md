@@ -17,16 +17,17 @@ A cor da caixa de cada pessoa indica o estado do capacete: verde para "sim", ver
 - **Erros:** o recall de capacete vai de 22% em objetos pequenos a 86% em grandes, e a revisão dos falsos positivos encontrou capacetes reais sem anotação no dataset.
 - **Rastreamento:** IDs estáveis do começo ao fim no vídeo do armazém e nenhum alarme falso de capacete nos dois vídeos testados. O sistema só acusa a falta de um EPI quando a cabeça da pessoa é grande o bastante para o detector enxergá-lo.
 - **Velocidade, numa RTX 3060 Ti:** a rede roda a cerca de 61 FPS e o pipeline completo, gravando o vídeo anotado, a 23–29 FPS em 1080p.
+- **SAM 3:** gerei polígonos de segmentação das quatro classes a partir das caixas, por enquanto na validação. Sem nenhum treino, o SAM 3 chegou a AP50-95 de 0,605 em capacete e 0,596 em colete no teste, contra 0,303 e 0,244 do YOLOv8s ajustado, mas leva 1,6 s por imagem. Usado como revisor, encontrou capacetes e coletes reais sem anotação no SH17.
 
 ## Estrutura
 
 ```
 configs/   configurações do dataset, do treino, do rastreamento e do ByteTrack, e a divisão usada
 scripts/   um script por etapa, na ordem deste README
-src/epi/   código usado pelos scripts: dados, avaliação, rastreamento e gráficos
-reports/   resultados versionados: análises, registro do treino, métricas e relatórios do rastreamento
+src/epi/   código usado pelos scripts: dados, avaliação, polígonos, rastreamento e gráficos
+reports/   resultados versionados: análises, registro do treino, métricas, comparações e relatórios do rastreamento
 slurm/     jobs para o cluster do NPAD
-tests/     testes da atribuição de EPIs, do casamento por IoU e da divisão por fotógrafo
+tests/     testes da atribuição de EPIs, do casamento por IoU, do mAP, dos polígonos e da divisão por fotógrafo
 ```
 
 Dados, pesos, vídeos e saídas de treino ficam em `data/`, `models/` e `runs/`, que não são versionados; os comandos abaixo recriam tudo. Os pesos treinados também estão disponíveis numa [Release](https://github.com/murilobby/epi-detection/releases/tag/pesos-v1).
@@ -43,9 +44,11 @@ pip install -e .
 python scripts\check_gpu.py
 ```
 
+As partes com o SAM 3 usam o transformers 5.27.0. O checkpoint `facebook/sam3` exige pedir acesso na [página do modelo](https://huggingface.co/facebook/sam3) no Hugging Face; com o acesso aprovado, rode `hf auth login` uma vez.
+
 ## Testes automatizados
 
-Os testes em `tests/` cobrem partes da lógica que não depende do modelo: a atribuição de cabeça, capacete e colete a cada pessoa, a suavização do estado no tempo, o casamento de detecções por IoU usado na avaliação e a divisão por fotógrafo. Rodam sem GPU e sem os pesos, e o GitHub Actions os executa a cada envio.
+Os testes em `tests/` cobrem partes da lógica que não depende do modelo: a atribuição de cabeça, capacete e colete a cada pessoa, a suavização do estado no tempo, o casamento de detecções por IoU usado na avaliação, o cálculo do mAP, a conversão de máscaras em polígonos e a divisão por fotógrafo. Rodam sem GPU e sem os pesos, e o GitHub Actions os executa a cada envio.
 
 ```powershell
 pip install pytest==9.2.0
@@ -222,6 +225,75 @@ Os quadros anotados da obra não estão no repositório porque as pessoas são i
 
 Em 1080p, gravar o vídeo anotado custa quase tanto quanto a rede. As medidas variam entre execuções: em quatro execuções no armazém, a rede ficou entre 55 e 67 FPS e o pipeline entre 23 e 29 FPS.
 
+## SAM 3: polígonos e comparação
+
+O SH17 só tem caixas. Usei o [SAM 3](https://huggingface.co/facebook/sam3) (Meta, 2025) de duas formas: para gerar polígonos de segmentação das quatro classes a partir das caixas anotadas e, sem nenhum treino, como detector guiado por texto, para comparar com o YOLOv8s e revisar as anotações.
+
+```powershell
+python scripts\segment_sam3.py --splits val
+python scripts\summarize_polygons.py
+python scripts\review_polygons.py --split val
+$w = "runs\train\yolov8s_640\weights\best.pt"
+python scripts\zero_shot_sam3.py --split val
+python scripts\compare_detectors.py --split val --yolo yolov8s_640=$w@640 yolov8s_640_inf960=$w@960 yolov8s_640_inf1280=$w@1280
+python scripts\zero_shot_sam3.py --split test --chosen reports\compare\choices_from_val.json
+python scripts\compare_detectors.py --split test --yolo yolov8s_640=$w@640 yolov8s_640_inf960=$w@960 yolov8s_640_inf1280=$w@1280
+python scripts\audit_labels_sam3.py --split val
+```
+
+### Polígonos a partir das caixas
+
+O [scripts/segment_sam3.py](scripts/segment_sam3.py) passa ao SAM 3, no modo do SAM 2, a imagem e as caixas anotadas, e recebe uma máscara por caixa; a classe vem da anotação. Cada máscara vira um polígono no formato de segmentação do YOLO, num dataset novo (`data/processed/sh17_epi_seg`) com as mesmas imagens e a mesma divisão. Quando a máscara sai em vários pedaços, eles são unidos num polígono só, como o Ultralytics faz ao converter máscaras.
+
+- **Cabeças.** A máscara padrão do modelo cobria só o cabelo em boa parte das cabeças: 33% delas ocupavam menos de metade da caixa. Comparei as três máscaras alternativas que o modelo oferece em 150 imagens da validação, e a segunda cobre rosto e cabelo; é a que uso para cabeças. Com ela, as cabeças que ocupam menos de metade da caixa caíram para 1,1%.
+- **Recorte pela caixa.** Toda máscara é recortada pela caixa anotada, que delimita o objeto. A máscara das cabeças às vezes desce para o pescoço: em 33% delas, mais de 10% da máscara ficava fora da caixa.
+- **Precisão numérica.** Rodo em float32. Em bfloat16 o SAM 3 ficava 2,7 vezes mais rápido, mas, num teste com 202 máscaras, 23 mudavam (IoU abaixo de 0,9 contra as de float32).
+
+Sem máscaras de referência no SH17, a checagem automática compara cada máscara com a sua caixa ([reports/sam3/polygons](reports/sam3/polygons)). Na validação:
+
+| Classe | Objetos | IoU entre a caixa da máscara e a anotada | IoU entre polígono e máscara | Em mais de um pedaço |
+|---|---|---|---|---|
+| person | 2.056 | 0,965 | 0,988 | 44,3% |
+| head | 1.808 | 0,967 | 0,990 | 22,4% |
+| helmet | 138 | 0,902 | 0,978 | 8,0% |
+| safety-vest | 79 | 0,912 | 0,976 | 34,2% |
+
+Os IoUs são medianas. Na revisão visual de 40 objetos sorteados por classe, ficaram corretos 38 capacetes, 37 cabeças, 34 pessoas e 32 coletes. Os erros mais comuns são pessoas partidas por grades ou por quem está na frente e coletes cobertos só em parte. Dois "coletes" eram botas, um erro de anotação que confirmei no XML original do SH17.
+
+A geração levou 1,0 s por imagem (mediana) na RTX 3060 Ti, com pico de 3,4 GB de memória de vídeo. Por enquanto gerei só a validação; treino e teste somam cerca de 2 horas.
+
+### SAM 3 sem treino contra o YOLOv8s
+
+O [scripts/zero_shot_sam3.py](scripts/zero_shot_sam3.py) pede cada classe ao SAM 3 por texto. Testei dois ou três pedidos por classe ([configs/sam3_prompts.yaml](configs/sam3_prompts.yaml)) e escolhi na validação o de maior AP50-95: "person", "head", "helmet" e "reflective vest". Também na validação escolhi o limiar de confiança de cada detector, pelo maior F1 médio. Depois rodei o conjunto de teste uma vez, com essas escolhas.
+
+O [scripts/compare_detectors.py](scripts/compare_detectors.py) mede todos os detectores com a mesma régua, que reproduz o mAP50-95 do Ultralytics (0,4520 contra 0,4513 no teste) e o da avaliação do COCO (0,4523); por classe, a diferença para o Ultralytics é de até 0,003. Os intervalos de 95% vêm de 1.000 sorteios de imagens com reposição, os mesmos para todos os detectores, o que torna pareada a diferença entre eles. Resultados em [reports/compare](reports/compare).
+
+AP50-95 no conjunto de teste:
+
+| Classe | YOLOv8s (640 px) | SAM 3 sem treino | Diferença |
+|---|---|---|---|
+| person | 0,653 (0,628–0,678) | 0,819 (0,802–0,836) | +0,165 (0,148 a 0,181) |
+| head | 0,608 (0,578–0,637) | 0,498 (0,476–0,524) | −0,110 (−0,135 a −0,082) |
+| helmet | 0,303 (0,222–0,395) | 0,605 (0,530–0,675) | +0,302 (0,230 a 0,371) |
+| safety-vest | 0,244 (0,135–0,375) | 0,596 (0,456–0,708) | +0,353 (0,228 a 0,472) |
+| **todas** | **0,452 (0,409–0,503)** | **0,630 (0,588–0,669)** | **+0,178 (0,136 a 0,218)** |
+
+- **Sem treino, o SAM 3 supera o YOLOv8s ajustado em capacete, colete e pessoa,** e perde em cabeça. A maior diferença está nos objetos pequenos: no limiar de operação, ele encontra 84% dos capacetes pequenos do teste, contra 19% do YOLOv8s.
+- **Ele não substitui o detector do sistema.** O checkpoint do SAM 3 tem 860 M de parâmetros, contra 11,2 M do YOLOv8s, e levou 1,6 s por imagem (mediana) para as quatro classes na RTX 3060 Ti, contra 16 ms por quadro do YOLOv8s no vídeo.
+- **Parte da vantagem vem da resolução.** O SAM 3 redimensiona a imagem para 1008 × 1008 px, e o YOLOv8s roda em 640 px. Rodar o mesmo modelo em 960 px, sem novo treino, subiu o AP50-95 de capacete de 0,303 para 0,350 (diferença de 0,004 a 0,084) e baixou o de pessoa de 0,653 para 0,572. Em 1280 px, o de pessoa caiu para 0,419. O modelo foi treinado em 640 px e perde objetos grandes quando os vê em escala maior; para ganhar nos pequenos sem perder nos grandes, a resolução maior precisa entrar no treino.
+- **A régua precisa ordenar as detecções por confiança.** O casamento do Ultralytics supõe que as detecções chegam já ordenadas, como saem do NMS dele. As do SAM 3 não chegam assim, e sem a ordenação o mAP dele na validação caía para 0,09.
+
+### Revisão das anotações com o SAM 3
+
+O [scripts/audit_labels_sam3.py](scripts/audit_labels_sam3.py) lista dois tipos de suspeita para capacete e colete: detecções do SAM 3 com confiança de pelo menos 0,7 que não cobrem nenhuma anotação da classe (IoU abaixo de 0,3) e anotações que o SAM 3 não confirma, sem nenhuma detecção da classe com confiança de pelo menos 0,1 sobre elas. Os painéis ficam em `runs/sam3/audit`, fora do repositório, porque mostram pessoas identificáveis.
+
+Na validação:
+
+- **Objetos sem anotação:** 52 capacetes e 35 coletes. Dos 40 capacetes mais confiantes, 19 são capacetes reais, 5 são duvidosos e 16 não são capacetes de proteção (máscaras de solda, bonés, capuzes e capacetes de moto). Dos 35 coletes, 24 são coletes refletivos reais; 6 são jaquetas ou macacões refletivos, que o SH17 não deixa claro se contam como colete; 1 é duvidoso; e 4 não são colete (aventais, um colete acolchoado e um cinto de segurança). Nas imagens que conferi nos XML originais, as anotações faltam no próprio SH17, e não na minha conversão. Na imagem `pexels-photo-10202865`, por exemplo, há 7 capacetes anotados e nenhum dos 7 coletes visíveis.
+- **Anotações sem confirmação:** 1 capacete, que o trabalhador segura no colo e o SAM 3 não viu, e 4 coletes: as duas botas citadas acima e dois coletes de 7 px, pequenos demais para o SAM 3.
+
+Contando só os objetos reais que revisei, a validação teria 14% mais capacetes e 30% mais coletes se eles estivessem anotados. As detecções corretas sobre eles contam hoje como falsos positivos, para o YOLOv8s e para o SAM 3, e o treino provavelmente tem omissões parecidas, que ensinam o modelo a ignorar coletes reais.
+
 ## Cluster
 
 Também preparei o projeto para o supercomputador do NPAD/UFRN, com os jobs Slurm em [slurm/](slurm). O dataset gerado lá é idêntico byte a byte ao do meu PC, conferido com [scripts/dataset_fingerprint.py](scripts/dataset_fingerprint.py), que calcula um SHA-256 de cada parte.
@@ -242,21 +314,25 @@ Agradeço ao Núcleo de Processamento de Alto Desempenho da UFRN (NPAD/UFRN) pel
 ## Limitações
 
 - **Domínio.** O SH17 é formado por fotos de banco de imagens, muitas fora de obras ou fábricas, em geral tiradas de perto. Uma câmera de segurança industrial, alta e distante, produziria mais objetos pequenos, justamente onde o modelo é mais fraco. Para usar o sistema num local real, seria preciso anotar imagens desse local e refazer o fine-tuning.
-- **Capacete e colete têm poucos exemplos.** O teste tem 141 capacetes em 70 imagens e 81 coletes em 32 imagens, então as métricas dessas classes oscilariam com outra amostra, e não calculei intervalos de confiança.
+- **Capacete e colete têm poucos exemplos.** O teste tem 141 capacetes em 70 imagens e 81 coletes em 32 imagens, então as métricas dessas classes oscilariam com outra amostra: o intervalo de 95% do AP50-95 de colete vai de 0,135 a 0,375 (seção [SAM 3](#sam-3-polígonos-e-comparação)).
 - **O rastreamento foi verificado só visualmente,** em dois vídeos curtos, sem métricas como MOTA e IDF1.
 - **Pessoas pequenas ficam "indefinido",** como o homem de boné na obra. É a troca escolhida para não gerar alarmes falsos.
 - **EPI encoberto conta como ausente** quando a cabeça da pessoa é visível, como no colete laranja da obra.
 - **O limiar de confiança maximiza o F1 médio,** que pesa falsos positivos e falsos negativos igualmente. Numa aplicação de segurança, deixar de ver uma violação pode custar mais que um alarme falso, e o limiar deveria ser escolhido com quem opera o sistema.
-- **As anotações do SH17 têm erros,** como os capacetes sem anotação encontrados na revisão, então a precisão medida tende a subestimar a real.
+- **As anotações do SH17 têm erros.** Na validação, a revisão com o SAM 3 achou capacetes e coletes reais sem anotação que somam 14% e 30% dos anotados, então a precisão medida subestima a real.
+- **Os polígonos não têm referência.** O SH17 não tem máscaras, então a qualidade dos polígonos foi checada contra as caixas e por amostragem visual, não medida.
 
 ## Próximos passos
 
-- Rodar a inferência, ou treinar, em 1280 px, para julgar pessoas pequenas como o homem de boné.
+- Treinar em 1280 px, com a configuração em [configs/train_yolov8s_1280.yaml](configs/train_yolov8s_1280.yaml), para julgar pessoas pequenas como o homem de boné. Só aumentar a resolução na inferência melhora os objetos pequenos e piora os grandes (seção [SAM 3](#sam-3-polígonos-e-comparação)). Com 1280 px, o limite de 32 px de cabeça do rastreamento precisa ser recalibrado.
+- Gerar os polígonos de treino e teste (`python scripts\segment_sam3.py --splits test train`, cerca de 2 horas) e treinar um YOLOv8s-seg.
+- Corrigir as anotações apontadas pela revisão com o SAM 3 e rodar a revisão também no treino.
 - Exportar o modelo para ONNX e TensorRT e rodá-lo em C++ ou num dispositivo embarcado como um NVIDIA Jetson. O TensorRT funde camadas e executa a rede fora do Python, o que deve reduzir o custo de lançar kernels, que domina o tempo com batch 1.
 - Gravar o vídeo anotado em paralelo ou com codificação por hardware, que hoje custa quase tanto quanto a rede.
 - Anotar quadros de vídeos reais para medir MOTA e IDF1 e quantificar a queda de desempenho fora do SH17.
-- Calcular intervalos de confiança por bootstrap para as métricas de capacete e colete.
 
 ## Licença
 
 O código está sob a AGPL-3.0, porque o projeto usa o Ultralytics YOLO, distribuído sob essa licença. Os pesos publicados na Release foram treinados com o SH17 e seguem também a licença CC BY-NC-SA 4.0 do dataset.
+
+Os polígonos e a comparação da seção [SAM 3](#sam-3-polígonos-e-comparação) usam o SAM 3, da Meta, sob a [SAM License](https://huggingface.co/facebook/sam3/blob/main/LICENSE). Os pesos do SAM 3 não são redistribuídos aqui.
