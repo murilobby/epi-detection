@@ -68,10 +68,9 @@ def main() -> None:
     results = model.train(**config)
 
     save_dir = Path(model.trainer.save_dir)
-    (save_dir / "environment.json").write_text(
-        json.dumps({"config_file": str(args.config), "overrides": args.overrides, **run_environment}, indent=2),
-        encoding="utf-8",
-    )
+    record = {"config_file": args.config.as_posix(), "overrides": args.overrides, **run_environment}
+    (save_dir / "environment.json").write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n",
+                                               encoding="utf-8", newline="\n")
     print(f"resultados em {save_dir}")
     print(f"mAP50-95 na validação: {results.box.map:.4f} | mAP50: {results.box.map50:.4f}")
 

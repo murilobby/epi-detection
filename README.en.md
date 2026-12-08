@@ -193,7 +193,7 @@ Decisions:
 
 - **People enter ByteTrack from confidence 0.1.** ByteTrack's second association step uses weak detections to keep the ID of someone partially occluded. Head, helmet and vest use the 0.217 threshold chosen on validation.
 - **I used the original ByteTrack thresholds** ([configs/bytetrack.yaml](configs/bytetrack.yaml)): a new ID is only born with confidence above 0.6. With the Ultralytics default of 0.25, weak detections of shelves became people: the warehouse video had 5 IDs for 2 people.
-- **The system only states that PPE is missing when it can see it.** If the person's head is under 32 px at the model input, or was not detected, the state is "undetermined", not "no". I calibrated this limit on validation with [scripts/calibrate_head_size.py](scripts/calibrate_head_size.py): below 32 px, helmet recall stays at 32% or less; above it, between 70% and 92% ([calibration](reports/track/head_size_calibration.csv)). With 8 px bins, the limit came out at 24 px, but decided by a bin with only 6 helmets; I used 16 px bins, which give the more conservative choice.
+- **The system only states that PPE is missing when it can see it.** If the person's head is under 32 px at the model input, or was not detected, the state is "undetermined", not "no". I calibrated this limit on validation with [scripts/calibrate_head_size.py](scripts/calibrate_head_size.py): below 32 px, helmet recall stays at 32% or less; above it, between 70% and 92% ([calibration](reports/track/head_size_calibration.csv)). With 10 to 28 helmets per bin, the uncertainty is large: the 95% interval of recall goes from 16% to 53% in the 16–32 px bin and from 64% to 95% in the 32–48 px bin. With 8 px bins, the limit came out at 24 px, but decided by a bin with only 6 helmets; I used 16 px bins, which give the more conservative choice.
 - **The state is smoothed over time:** it only changes when 70% of the decisive observations in the last half second agree.
 
 I tested on two Pexels videos, [a warehouse](https://www.pexels.com/video/workers-with-safety-helmets-in-warehouse-10817415/) (1080p, 14 s, by Низам DRedd) and [a construction site](https://www.pexels.com/video/construction-workers-collaborating-on-site-30331740/) (4K, 7.8 s, by aksinfo7 universe). Public videos have no tracking annotation, so I did not compute metrics such as MOTA or IDF1: I checked each ID in the annotated frames.
@@ -264,7 +264,7 @@ Generation took 1.0 s per image (median) on the RTX 3060 Ti, with a peak of 3.4 
 
 ### Zero-shot SAM 3 against YOLOv8s
 
-[scripts/zero_shot_sam3.py](scripts/zero_shot_sam3.py) asks SAM 3 for each class by text. I tried two or three prompts per class ([configs/sam3_prompts.yaml](configs/sam3_prompts.yaml)) and picked on the validation set the one with the highest AP50-95: "person", "head", "helmet" and "reflective vest". Also on the validation set I picked each detector's confidence threshold, by the highest mean F1. Then I ran the test set once, with those choices.
+[scripts/zero_shot_sam3.py](scripts/zero_shot_sam3.py) asks SAM 3 for each class by text. I tried two or three prompts per class ([configs/sam3_prompts.yaml](configs/sam3_prompts.yaml)) and picked on the validation set the one with the highest AP50-95: "person", "head", "helmet" and "reflective vest". Also on the validation set I picked each detector's confidence threshold, by the highest mean F1 of the `predict` detections, with one class per box, as the system uses them. For YOLOv8s this gives 0.27, not the 0.217 of the [Evaluation](#evaluation) section, which was picked on the Ultralytics F1 curve; mean validation F1 differs by only 0.006 between the two. Then I ran the test set once, with those choices.
 
 [scripts/compare_detectors.py](scripts/compare_detectors.py) measures every detector with the same ruler, which reproduces the Ultralytics mAP50-95 (0.4520 against 0.4513 on the test set) and the COCO evaluation's (0.4523); per class, the difference from Ultralytics is at most 0.003. The 95% intervals come from 1,000 draws of images with replacement, the same for every detector, which makes the difference between them paired. Results in [reports/compare](reports/compare).
 
@@ -278,7 +278,7 @@ AP50-95 on the test set:
 | safety-vest | 0.244 (0.135–0.375) | 0.596 (0.456–0.708) | +0.353 (0.228 to 0.472) |
 | **all** | **0.452 (0.409–0.503)** | **0.630 (0.588–0.669)** | **+0.178 (0.136 to 0.218)** |
 
-- **Without training, SAM 3 beats the fine-tuned YOLOv8s on helmet, vest and person,** and loses on head. The biggest gap is on small objects: at the operating threshold, it finds 84% of the small helmets in the test set, against 19% for YOLOv8s.
+- **Without training, SAM 3 beats the fine-tuned YOLOv8s on helmet, vest and person,** and loses on head. The biggest gap is on small objects: at the operating threshold, it finds 84% of the small helmets in the test set, against 19% for YOLOv8s (22% at the 0.217 threshold).
 - **It does not replace the system's detector.** The SAM 3 checkpoint has 860 M parameters, against 11.2 M for YOLOv8s, and it took 1.6 s per image (median) for the four classes on the RTX 3060 Ti, against 16 ms per frame for YOLOv8s on video.
 - **Part of the advantage comes from resolution.** SAM 3 resizes the image to 1008 × 1008 px, and YOLOv8s runs at 640 px. Running the same model at 960 px, without retraining, raised the helmet AP50-95 from 0.303 to 0.350 (difference of 0.004 to 0.084) and lowered the person one from 0.653 to 0.572. At 1280 px, person dropped to 0.419. The model was trained at 640 px and misses large objects when it sees them at a larger scale; to gain on small objects without losing on large ones, the higher resolution has to go into training.
 - **The ruler has to sort detections by confidence.** The Ultralytics matching assumes detections arrive already sorted, as they come out of its NMS. SAM 3's do not, and without sorting its mAP on the validation set dropped to 0.09.
@@ -305,7 +305,7 @@ sbatch slurm/prepare_data.sh
 sbatch slurm/train.sh configs/train_yolov8s_640.yaml
 ```
 
-The compute nodes have neither git nor the `libGL` that OpenCV needs, so I installed both in the conda environment and the jobs load `libGL` from there. The weights are downloaded beforehand, on the login node, because compute nodes may have no internet access.
+The compute nodes have no git, and the CPU nodes also lack the `libGL` that OpenCV needs; I installed both in the conda environment, and the jobs load `libGL` from there. The weights and the dataset are downloaded beforehand, on the login node, so that the jobs do not depend on downloads.
 
 I tested training on an H200 GPU through the cluster's test queue, but the partition queue had about 27 jobs waiting. Since training on my GPU took 1h20, I trained locally.
 

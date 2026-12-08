@@ -72,3 +72,9 @@ def test_smoother_only_switches_when_the_ratio_agrees():
     states = [smoother.update(WITHOUT) for _ in range(7)]
     # Com 4 a 6 "não" na janela, nenhum estado chega a 70% e o anterior se mantém.
     assert states == [WITH] * 6 + [WITHOUT]
+
+
+def test_smoother_with_one_frame_window_needs_a_decisive_observation():
+    smoother = Smoother(window=1, ratio=0.7)
+    assert smoother.update(UNKNOWN) == UNKNOWN
+    assert smoother.update(WITHOUT) == WITHOUT

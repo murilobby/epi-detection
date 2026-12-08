@@ -193,7 +193,7 @@ Decisões:
 
 - **Pessoas entram no ByteTrack a partir de confiança 0,1.** A segunda etapa de associação do ByteTrack usa detecções fracas para manter o ID de quem está parcialmente encoberto. Cabeça, capacete e colete usam o limiar de 0,217 escolhido na validação.
 - **Usei os limiares do ByteTrack original** ([configs/bytetrack.yaml](configs/bytetrack.yaml)): um ID novo só nasce com confiança acima de 0,6. Com os 0,25 padrão do Ultralytics, detecções fracas de prateleiras viravam pessoas: o vídeo do armazém tinha 5 IDs para 2 pessoas.
-- **O sistema só afirma que falta um EPI quando consegue enxergá-lo.** Se a cabeça da pessoa tem menos de 32 px na entrada do modelo, ou não foi detectada, o estado é "indefinido", e não "não". Calibrei esse limite na validação com [scripts/calibrate_head_size.py](scripts/calibrate_head_size.py): abaixo de 32 px, o recall de capacete fica em 32% ou menos; acima, entre 70% e 92% ([calibração](reports/track/head_size_calibration.csv)). Com faixas de 8 px, o limite saía 24 px, mas decidido por uma faixa com só 6 capacetes; usei faixas de 16 px, que dão a escolha mais conservadora.
+- **O sistema só afirma que falta um EPI quando consegue enxergá-lo.** Se a cabeça da pessoa tem menos de 32 px na entrada do modelo, ou não foi detectada, o estado é "indefinido", e não "não". Calibrei esse limite na validação com [scripts/calibrate_head_size.py](scripts/calibrate_head_size.py): abaixo de 32 px, o recall de capacete fica em 32% ou menos; acima, entre 70% e 92% ([calibração](reports/track/head_size_calibration.csv)). Com 10 a 28 capacetes por faixa, a incerteza é grande: o intervalo de 95% do recall vai de 16% a 53% na faixa de 16 a 32 px e de 64% a 95% na de 32 a 48 px. Com faixas de 8 px, o limite saía 24 px, mas decidido por uma faixa com só 6 capacetes; usei faixas de 16 px, que dão a escolha mais conservadora.
 - **O estado é suavizado no tempo:** só muda quando 70% das observações decisivas do último meio segundo concordam.
 
 Testei em dois vídeos do Pexels, [um armazém](https://www.pexels.com/video/workers-with-safety-helmets-in-warehouse-10817415/) (1080p, 14 s, de Низам DRedd) e [uma obra](https://www.pexels.com/video/construction-workers-collaborating-on-site-30331740/) (4K, 7,8 s, de aksinfo7 universe). Vídeos públicos não têm anotação de rastreamento, então não calculei métricas como MOTA ou IDF1: conferi cada ID nos quadros anotados.
@@ -264,7 +264,7 @@ A geração levou 1,0 s por imagem (mediana) na RTX 3060 Ti, com pico de 3,4 GB 
 
 ### SAM 3 sem treino contra o YOLOv8s
 
-O [scripts/zero_shot_sam3.py](scripts/zero_shot_sam3.py) pede cada classe ao SAM 3 por texto. Testei dois ou três pedidos por classe ([configs/sam3_prompts.yaml](configs/sam3_prompts.yaml)) e escolhi na validação o de maior AP50-95: "person", "head", "helmet" e "reflective vest". Também na validação escolhi o limiar de confiança de cada detector, pelo maior F1 médio. Depois rodei o conjunto de teste uma vez, com essas escolhas.
+O [scripts/zero_shot_sam3.py](scripts/zero_shot_sam3.py) pede cada classe ao SAM 3 por texto. Testei dois ou três pedidos por classe ([configs/sam3_prompts.yaml](configs/sam3_prompts.yaml)) e escolhi na validação o de maior AP50-95: "person", "head", "helmet" e "reflective vest". Também na validação escolhi o limiar de confiança de cada detector, pelo maior F1 médio das detecções do `predict`, com uma classe por caixa, como o sistema as usa. Para o YOLOv8s, isso dá 0,27, e não o 0,217 da seção [Avaliação](#avaliação), escolhido na curva de F1 do Ultralytics; o F1 médio da validação difere só 0,006 entre os dois. Depois rodei o conjunto de teste uma vez, com essas escolhas.
 
 O [scripts/compare_detectors.py](scripts/compare_detectors.py) mede todos os detectores com a mesma régua, que reproduz o mAP50-95 do Ultralytics (0,4520 contra 0,4513 no teste) e o da avaliação do COCO (0,4523); por classe, a diferença para o Ultralytics é de até 0,003. Os intervalos de 95% vêm de 1.000 sorteios de imagens com reposição, os mesmos para todos os detectores, o que torna pareada a diferença entre eles. Resultados em [reports/compare](reports/compare).
 
@@ -278,7 +278,7 @@ AP50-95 no conjunto de teste:
 | safety-vest | 0,244 (0,135–0,375) | 0,596 (0,456–0,708) | +0,353 (0,228 a 0,472) |
 | **todas** | **0,452 (0,409–0,503)** | **0,630 (0,588–0,669)** | **+0,178 (0,136 a 0,218)** |
 
-- **Sem treino, o SAM 3 supera o YOLOv8s ajustado em capacete, colete e pessoa,** e perde em cabeça. A maior diferença está nos objetos pequenos: no limiar de operação, ele encontra 84% dos capacetes pequenos do teste, contra 19% do YOLOv8s.
+- **Sem treino, o SAM 3 supera o YOLOv8s ajustado em capacete, colete e pessoa,** e perde em cabeça. A maior diferença está nos objetos pequenos: no limiar de operação, ele encontra 84% dos capacetes pequenos do teste, contra 19% do YOLOv8s (22% no limiar 0,217).
 - **Ele não substitui o detector do sistema.** O checkpoint do SAM 3 tem 860 M de parâmetros, contra 11,2 M do YOLOv8s, e levou 1,6 s por imagem (mediana) para as quatro classes na RTX 3060 Ti, contra 16 ms por quadro do YOLOv8s no vídeo.
 - **Parte da vantagem vem da resolução.** O SAM 3 redimensiona a imagem para 1008 × 1008 px, e o YOLOv8s roda em 640 px. Rodar o mesmo modelo em 960 px, sem novo treino, subiu o AP50-95 de capacete de 0,303 para 0,350 (diferença de 0,004 a 0,084) e baixou o de pessoa de 0,653 para 0,572. Em 1280 px, o de pessoa caiu para 0,419. O modelo foi treinado em 640 px e perde objetos grandes quando os vê em escala maior; para ganhar nos pequenos sem perder nos grandes, a resolução maior precisa entrar no treino.
 - **A régua precisa ordenar as detecções por confiança.** O casamento do Ultralytics supõe que as detecções chegam já ordenadas, como saem do NMS dele. As do SAM 3 não chegam assim, e sem a ordenação o mAP dele na validação caía para 0,09.
@@ -305,7 +305,7 @@ sbatch slurm/prepare_data.sh
 sbatch slurm/train.sh configs/train_yolov8s_640.yaml
 ```
 
-Os nós de cálculo não têm git nem a `libGL` de que o OpenCV precisa, então instalei os dois no ambiente conda e os jobs carregam a `libGL` de lá. Os pesos são baixados antes, no nó de login, porque os nós de cálculo podem não ter internet.
+Os nós de cálculo não têm git, e os de CPU também não têm a `libGL` de que o OpenCV precisa; instalei os dois no ambiente conda, e os jobs carregam a `libGL` de lá. Os pesos e o dataset são baixados antes, no nó de login, para que os jobs não dependam de download.
 
 Testei o treino numa GPU H200 pela fila de testes do cluster, mas a fila da partição tinha cerca de 27 jobs esperando. Como o treino na minha GPU levava 1h20, treinei localmente.
 

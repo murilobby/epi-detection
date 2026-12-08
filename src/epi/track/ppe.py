@@ -85,8 +85,10 @@ class Smoother:
     def update(self, observation: str) -> str:
         self.history.append(observation)
         decisive = [s for s in self.history if s != UNKNOWN]
-        # Exige ao menos meia janela de observações decisivas antes de decidir qualquer coisa.
-        if len(decisive) >= self.window // 2:
+        # Exige ao menos meia janela de observações decisivas antes de decidir qualquer coisa, e pelo
+        # menos uma: com janela de 1 quadro, meia janela seria zero, e o estado viraria "não" sem
+        # nenhuma observação.
+        if len(decisive) >= max(1, self.window // 2):
             for candidate in (WITH, WITHOUT):
                 if decisive.count(candidate) >= self.ratio * len(decisive):
                     self.state = candidate
