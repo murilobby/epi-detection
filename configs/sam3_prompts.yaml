@@ -1,0 +1,6 @@
+# Pedidos de texto testados no SAM 3 sem treino, por classe do projeto.
+# O de maior AP50-95 na validação é o usado no teste (scripts/compare_detectors.py).
+person: [person, worker]
+head: [head, human head]
+helmet: [hard hat, safety helmet, helmet]
+safety-vest: [safety vest, high-visibility vest, reflective vest]

@@ -1,0 +1,14 @@
+{
+  "prompts": {
+    "head": "head",
+    "helmet": "helmet",
+    "person": "person",
+    "safety-vest": "reflective vest"
+  },
+  "thresholds": {
+    "yolov8s_640": 0.27,
+    "yolov8s_640_inf960": 0.33,
+    "yolov8s_640_inf1280": 0.28,
+    "sam3": 0.72
+  }
+}
