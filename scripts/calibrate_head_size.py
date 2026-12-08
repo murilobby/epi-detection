@@ -3,7 +3,8 @@
 Usa a validação: para cada capacete anotado sobre uma cabeça anotada, verifica se o detector o
 encontrou e agrupa pelo tamanho da cabeça, que é o que o sistema enxerga quando o capacete não é
 detectado. O mínimo é o início da menor faixa a partir da qual o recall de capacete fica acima do
-alvo em todas as faixas maiores.
+alvo em todas as faixas maiores. Cada faixa tem poucas dezenas de capacetes, então a tabela traz
+também o intervalo de 95% de Wilson do recall.
 """
 
 from __future__ import annotations
@@ -45,11 +46,22 @@ def helmets_on_heads(matches: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def wilson_interval(found: np.ndarray, total: np.ndarray, z: float = 1.96) -> tuple[np.ndarray, np.ndarray]:
+    """Intervalo de Wilson para uma proporção; continua válido com poucas amostras e proporções extremas."""
+    total = np.asarray(total, dtype=float)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        p = np.asarray(found, dtype=float) / total
+        center = (p + z**2 / (2 * total)) / (1 + z**2 / total)
+        half = z * np.sqrt(p * (1 - p) / total + z**2 / (4 * total**2)) / (1 + z**2 / total)
+    return center - half, center + half
+
+
 def recall_by_head_size(pairs: pd.DataFrame, edges: list[float]) -> pd.DataFrame:
     bins = pd.cut(pairs.head_side_px, edges, right=False)
     grouped = pairs.found.groupby(bins, observed=False)
     table = pd.DataFrame({"helmets": grouped.size(), "found": grouped.sum()})
     table["recall"] = table.found / table.helmets.replace(0, np.nan)
+    table["ci_low"], table["ci_high"] = wilson_interval(table.found, table.helmets.replace(0, np.nan))
     return table
 
 
