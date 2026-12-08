@@ -5,6 +5,10 @@ Duas listas por classe, para revisão visual (nada é corrigido automaticamente)
   `--min-conf`, cobre a caixa com IoU >= `--iou`. Ex.: botas anotadas como colete;
 - objeto sem anotação: detecção do SAM 3 com confiança >= `--high-conf` que não cobre nenhuma
   anotação da mesma classe com IoU >= `--iou`. Ex.: capacete real sem rótulo.
+Ficam fora da segunda lista as detecções que cobrem, com IoU >= `--iou`, uma anotação original do
+SH17 de uma classe vizinha (`OTHER_CLASSES`): máscara de solda é `face-guard`, não capacete, e
+jaqueta refletiva é `safety-suit`, não colete. Só entram imagens que o SAM 3 já processou
+(`timing.csv`), para uma rodada parcial não virar uma lista de falsas anotações sem confirmação.
 Os painéis ficam em `runs/` (não versionado), porque mostram pessoas identificáveis.
 """
 
@@ -19,15 +23,18 @@ import numpy as np
 import pandas as pd
 
 from epi.data.convert import CLASSES
+from epi.data.sh17 import read_voc
 from epi.eval.matching import iou_matrix
 
 TILE = 200
+OTHER_CLASSES = {"helmet": {"face-guard"}, "safety-vest": {"safety-suit", "medical-suit"}}
 
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--split", default="val")
     parser.add_argument("--dataset", type=Path, default=Path("data/processed/sh17_epi"))
+    parser.add_argument("--raw", type=Path, default=Path("data/raw/sh17"))
     parser.add_argument("--predictions", type=Path, default=Path("runs/sam3/zero_shot"))
     parser.add_argument("--choices", type=Path, default=Path("reports/compare/choices_from_val.json"))
     parser.add_argument("--classes", nargs="+", default=["helmet", "safety-vest"])
@@ -45,13 +52,21 @@ def load_gt(dataset: Path, stem: str) -> tuple[np.ndarray, np.ndarray]:
     return values[:, 0].astype(int), np.stack([cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2], axis=1)
 
 
+def load_other_classes(raw: Path, stem: str, names: set[str]) -> np.ndarray:
+    width, height, boxes = read_voc(raw / "voc_labels" / f"{stem}.xml")
+    chosen = [[b.xmin / width, b.ymin / height, b.xmax / width, b.ymax / height] for b in boxes if b.name in names]
+    return np.array(chosen, dtype=float).reshape(-1, 4)
+
+
 def audit(args: argparse.Namespace) -> pd.DataFrame:
     prompts = json.loads(args.choices.read_text(encoding="utf-8"))["prompts"]
     preds = pd.read_csv(args.predictions / args.split / "predictions.csv")
     preds = preds[[prompts.get(c) == p for c, p in zip(preds.class_name, preds.prompt)]]
     by_stem = dict(tuple(preds.groupby("stem")))
-    rows = []
-    for stem in (Path(line).stem for line in (args.dataset / f"{args.split}.txt").read_text().split()):
+    processed = set(pd.read_csv(args.predictions / args.split / "timing.csv").stem)
+    stems = [Path(line).stem for line in (args.dataset / f"{args.split}.txt").read_text().split()]
+    rows, skipped = [], 0
+    for stem in (s for s in stems if s in processed):
         gt_cls, gt_xyxy = load_gt(args.dataset, stem)
         image_preds = by_stem.get(stem, preds.iloc[:0])
         for class_name in args.classes:
@@ -60,6 +75,8 @@ def audit(args: argparse.Namespace) -> pd.DataFrame:
             boxes = mine[["x0", "y0", "x1", "y1"]].to_numpy(dtype=float)
             iou = iou_matrix(gt, boxes) if len(gt) and len(boxes) else np.zeros((len(gt), len(boxes)))
             confident = (mine.conf >= args.min_conf).to_numpy()
+            other = load_other_classes(args.raw, stem, OTHER_CLASSES.get(class_name, set()))
+            other_iou = iou_matrix(other, boxes) if len(other) and len(boxes) else np.zeros((len(other), len(boxes)))
             for j, box in enumerate(gt):
                 best = float(iou[j, confident].max(initial=0.0))
                 if best < args.iou:
@@ -68,10 +85,16 @@ def audit(args: argparse.Namespace) -> pd.DataFrame:
             for i, (_, det) in enumerate(mine.iterrows()):
                 best = float(iou[:, i].max(initial=0.0))
                 if det.conf >= args.high_conf and best < args.iou:
+                    if other_iou[:, i].max(initial=0.0) >= args.iou:
+                        skipped += 1
+                        continue
                     rows.append({"stem": stem, "class_name": class_name, "kind": "objeto sem anotação",
                                  "conf": float(det.conf), "best_iou": best,
                                  **{k: float(det[k]) for k in ["x0", "y0", "x1", "y1"]}})
-    return pd.DataFrame(rows)
+    print(f"{len(processed & set(stems))} de {len(stems)} imagens processadas; "
+          f"{skipped} detecções descartadas por cobrirem {sorted(set().union(*OTHER_CLASSES.values()))}")
+    columns = ["stem", "class_name", "kind", "conf", "best_iou", "x0", "y0", "x1", "y1"]
+    return pd.DataFrame(rows, columns=columns)
 
 
 def tile(dataset: Path, row: pd.Series, number: int) -> np.ndarray:
