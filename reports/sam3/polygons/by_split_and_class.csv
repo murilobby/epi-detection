@@ -1,0 +1,5 @@
+split,class_name,instances,mask_box_iou_median,suspect_pct,mask_inside_box_median,box_fill_median,polygon_iou_median,several_pieces_pct,points_median,fallback_box
+val,person,2056,0.965,0.049,1.0,0.512,0.988,44.261,151.0,0
+val,head,1808,0.967,0.166,0.934,0.782,0.99,22.4,35.0,1
+val,helmet,138,0.902,0.0,0.999,0.643,0.978,7.971,15.0,0
+val,safety-vest,79,0.912,0.0,0.993,0.652,0.976,34.177,27.0,0
