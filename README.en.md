@@ -318,6 +318,7 @@ I thank the High Performance Computing Center of UFRN (NPAD/UFRN) for the comput
 - **Tracking was only verified visually,** on two short videos, without metrics such as MOTA and IDF1.
 - **Small people stay "undetermined",** like the man in a cap at the construction site. This is the trade-off chosen to avoid false alarms.
 - **Occluded PPE counts as absent** when the person's head is visible, like the orange vest at the construction site.
+- **A vest "no" is unreliable.** On the validation set, among the people the system judges (head of 32 px or more), the detector found 12 of 22 annotated vests (55%) at the 0.217 threshold: almost half of the vests are missed and become "no". Neither head size nor person size separates the reliable cases with so few examples, so I kept the rule and record the limitation.
 - **The confidence threshold maximizes mean F1,** which weighs false positives and false negatives equally. In a safety application, missing a violation may cost more than a false alarm, and the threshold should be chosen with whoever operates the system.
 - **SH17 annotations have errors.** On the validation set, the review with SAM 3 found real helmets and vests with no annotation amounting to 14% and 30% of the annotated ones, so measured precision underestimates the real one.
 - **The polygons have no reference.** SH17 has no masks, so polygon quality was checked against the boxes and by visual sampling, not measured.

@@ -318,6 +318,7 @@ Agradeço ao Núcleo de Processamento de Alto Desempenho da UFRN (NPAD/UFRN) pel
 - **O rastreamento foi verificado só visualmente,** em dois vídeos curtos, sem métricas como MOTA e IDF1.
 - **Pessoas pequenas ficam "indefinido",** como o homem de boné na obra. É a troca escolhida para não gerar alarmes falsos.
 - **EPI encoberto conta como ausente** quando a cabeça da pessoa é visível, como no colete laranja da obra.
+- **O "não" para colete é pouco confiável.** Na validação, entre as pessoas que o sistema julga (cabeça de 32 px ou mais), o detector achou 12 de 22 coletes anotados (55%) no limiar de 0,217: quase metade dos coletes passa despercebida e vira "não". Nem o tamanho da cabeça nem o da pessoa separa os casos confiáveis com esses poucos exemplos, então mantive a regra e registro a limitação.
 - **O limiar de confiança maximiza o F1 médio,** que pesa falsos positivos e falsos negativos igualmente. Numa aplicação de segurança, deixar de ver uma violação pode custar mais que um alarme falso, e o limiar deveria ser escolhido com quem opera o sistema.
 - **As anotações do SH17 têm erros.** Na validação, a revisão com o SAM 3 achou capacetes e coletes reais sem anotação que somam 14% e 30% dos anotados, então a precisão medida subestima a real.
 - **Os polígonos não têm referência.** O SH17 não tem máscaras, então a qualidade dos polígonos foi checada contra as caixas e por amostragem visual, não medida.
