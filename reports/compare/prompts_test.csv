@@ -1,0 +1,5 @@
+class_name,prompt,AP50,AP50-95
+head,head,0.8233,0.4981
+helmet,helmet,0.8425,0.6053
+person,person,0.9511,0.8186
+safety-vest,reflective vest,0.7658,0.5963

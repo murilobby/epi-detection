@@ -10,3 +10,7 @@ pandas==3.0.6
 matplotlib==3.11.2
 pyyaml==6.0.3
 lap==0.5.13
+# SAM 3: polígonos e detecção por texto
+transformers==5.27.0
+# Avaliação no estilo do COCO, em scripts/compare_detectors.py
+faster-coco-eval==1.8.1

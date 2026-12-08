@@ -1,0 +1,13 @@
+class_name,size,instances,mask_box_iou_median,suspect_pct,mask_inside_box_median,box_fill_median,polygon_iou_median,several_pieces_pct,points_median,fallback_box
+person,pequeno,253,0.859,0.0,0.995,0.598,0.967,3.557,13.0,0
+person,médio,309,0.923,0.0,1.0,0.489,0.982,24.272,44.0,0
+person,grande,1494,0.975,0.067,1.0,0.502,0.992,55.288,205.0,0
+head,pequeno,524,0.918,0.573,0.824,0.804,0.976,0.0,8.0,1
+head,médio,727,0.973,0.0,0.94,0.779,0.992,18.569,34.0,0
+head,grande,557,0.983,0.0,0.963,0.773,0.994,48.474,91.0,0
+helmet,pequeno,77,0.876,0.0,0.994,0.675,0.968,5.195,11.0,0
+helmet,médio,52,0.925,0.0,1.0,0.598,0.988,11.538,24.5,0
+helmet,grande,9,0.958,0.0,1.0,0.595,0.995,11.111,59.0,0
+safety-vest,pequeno,33,0.883,0.0,0.976,0.76,0.974,6.061,10.0,0
+safety-vest,médio,36,0.918,0.0,0.997,0.538,0.982,47.222,49.5,0
+safety-vest,grande,10,0.953,0.0,1.0,0.359,0.978,80.0,149.5,0
