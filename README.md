@@ -17,7 +17,7 @@ A cor da caixa de cada pessoa indica o estado do capacete: verde para "sim", ver
 - **Erros:** o recall de capacete vai de 22% em objetos pequenos a 86% em grandes, e a revisão dos falsos positivos encontrou capacetes reais sem anotação no dataset.
 - **Rastreamento:** IDs estáveis do começo ao fim no vídeo do armazém e nenhum alarme falso de capacete nos dois vídeos testados. O sistema só acusa a falta de um EPI quando a cabeça da pessoa é grande o bastante para o detector enxergá-lo.
 - **Velocidade, numa RTX 3060 Ti:** a rede roda a cerca de 61 FPS e o pipeline completo, gravando o vídeo anotado, a 23–29 FPS em 1080p.
-- **SAM 3:** gerei polígonos de segmentação das quatro classes a partir das caixas, por enquanto na validação. Sem nenhum treino, o SAM 3 chegou a AP50-95 de 0,605 em capacete e 0,596 em colete no teste, contra 0,303 e 0,244 do YOLOv8s ajustado, mas leva 1,6 s por imagem. Usado como revisor, encontrou capacetes e coletes reais sem anotação no SH17.
+- **SAM 3:** gerei polígonos de segmentação das quatro classes a partir das caixas, por enquanto na validação. Sem nenhum treino, o SAM 3 chegou a AP50-95 de 0,605 em capacete e 0,596 em colete no teste, contra 0,303 e 0,244 do YOLOv8s ajustado, mas leva 1,6 s por imagem. Usado como revisor, encontrou capacetes e coletes reais sem anotação no SH17; no treino, revisei os 283 candidatos e corrigi 92 rótulos.
 
 ## Estrutura
 
@@ -27,7 +27,7 @@ scripts/   um script por etapa, na ordem deste README
 src/epi/   código usado pelos scripts: dados, avaliação, polígonos, rastreamento e gráficos
 reports/   resultados versionados: análises, registro do treino, métricas, comparações e relatórios do rastreamento
 slurm/     jobs para o cluster do NPAD
-tests/     testes da atribuição de EPIs, do casamento por IoU, do mAP, dos polígonos e da divisão por fotógrafo
+tests/     testes da atribuição de EPIs, do casamento por IoU, do mAP, dos polígonos, da divisão por fotógrafo e das correções de rótulos
 ```
 
 Dados, pesos, vídeos e saídas de treino ficam em `data/`, `models/` e `runs/`, que não são versionados; os comandos abaixo recriam tudo. Os pesos treinados também estão disponíveis numa [Release](https://github.com/murilobby/epi-detection/releases/tag/pesos-v1).
@@ -48,7 +48,7 @@ As partes com o SAM 3 usam o transformers 5.27.0. O checkpoint `facebook/sam3` e
 
 ## Testes automatizados
 
-Os testes em `tests/` cobrem partes da lógica que não depende do modelo: a atribuição de cabeça, capacete e colete a cada pessoa, a suavização do estado no tempo, o casamento de detecções por IoU usado na avaliação, o cálculo do mAP, a conversão de máscaras em polígonos e a divisão por fotógrafo. Rodam sem GPU e sem os pesos, e o GitHub Actions os executa a cada envio.
+Os testes em `tests/` cobrem partes da lógica que não depende do modelo: a atribuição de cabeça, capacete e colete a cada pessoa, a suavização do estado no tempo, o casamento de detecções por IoU usado na avaliação, o cálculo do mAP, a conversão de máscaras em polígonos, a divisão por fotógrafo e a aplicação das correções de rótulos. Rodam sem GPU e sem os pesos, e o GitHub Actions os executa a cada envio.
 
 ```powershell
 pip install pytest==9.2.0
@@ -239,6 +239,9 @@ python scripts\compare_detectors.py --split val --yolo yolov8s_640=$w@640 yolov8
 python scripts\zero_shot_sam3.py --split test --chosen reports\compare\choices_from_val.json
 python scripts\compare_detectors.py --split test --yolo yolov8s_640=$w@640 yolov8s_640_inf960=$w@960 yolov8s_640_inf1280=$w@1280
 python scripts\audit_labels_sam3.py --split val
+python scripts\zero_shot_sam3.py --split train --chosen reports\compare\choices_from_val.json --classes helmet safety-vest
+python scripts\audit_labels_sam3.py --split train
+python scripts\apply_label_fixes.py
 ```
 
 ### Polígonos a partir das caixas
@@ -294,6 +297,19 @@ Na validação:
 
 Contando só os objetos reais que revisei, a validação teria 14% mais capacetes e 30% mais coletes se eles estivessem anotados. As detecções corretas sobre eles contam hoje como falsos positivos, para o YOLOv8s e para o SAM 3, e o treino provavelmente tem omissões parecidas, que ensinam o modelo a ignorar coletes reais.
 
+No treino, rodei a mesma busca e revisei um por um os 283 candidatos, em recortes da foto original. Antes da revisão, um filtro descarta as detecções que coincidem com uma anotação de outra classe do SH17 (protetor facial, no caso do capacete; macacão de segurança ou roupa hospitalar, no do colete), o que tirou 37.
+
+| Suspeita | Candidatos | Corrigidos | Sem mudança | Duvidosos |
+|---|---:|---|---|---:|
+| Capacete sem anotação | 127 | 37 acrescentados | 56 não são capacetes de proteção | 34 |
+| Colete sem anotação | 90 | 52 acrescentados | 14 não são coletes refletivos | 24 |
+| Capacete sem confirmação | 35 | 2 removidos | 30 corretos | 3 |
+| Colete sem confirmação | 31 | 1 removido | 26 corretos | 4 |
+
+Só corrigi os casos claros. Os duvidosos (borrados, escuros, cortados na borda e jaquetas refletivas de manga comprida, que o SH17 não deixa claro se contam como colete) ficaram como estavam. Os que não são EPI incluem chapéus, bonés, capacetes de moto, mochilas amarelas e coletes salva-vidas. As três remoções são dois giroflexes de máquina anotados como capacete e uma bota anotada como colete, erros que estão nos XML originais. As 92 correções, com a caixa e o motivo de cada uma, estão em [configs/label_fixes.csv](configs/label_fixes.csv), e os veredictos dos 283 candidatos em [reports/label_review/train_review.csv](reports/label_review/train_review.csv) (R real, N não é o EPI, D duvidoso, K anotação correta, X anotação errada).
+
+O [scripts/apply_label_fixes.py](scripts/apply_label_fixes.py) gera `data/processed/sh17_epi_fixed`, com as mesmas imagens e os rótulos de 61 imagens do treino alterados. No treino, os capacetes passam de 648 para 683 (+5%) e os coletes de 370 para 421 (+14%), e as imagens com colete, de 149 para 177. Validação e teste continuam sem correção: corrigi-los com os candidatos do SAM 3 favoreceria o SAM 3 na comparação, e o retreino, com [configs/train_yolov8s_640_fixed.yaml](configs/train_yolov8s_640_fixed.yaml), precisa ser medido nos mesmos conjuntos de antes.
+
 ## Cluster
 
 Também preparei o projeto para o supercomputador do NPAD/UFRN, com os jobs Slurm em [slurm/](slurm). O dataset gerado lá é idêntico byte a byte ao do meu PC, conferido com [scripts/dataset_fingerprint.py](scripts/dataset_fingerprint.py), que calcula um SHA-256 de cada parte.
@@ -320,14 +336,14 @@ Agradeço ao Núcleo de Processamento de Alto Desempenho da UFRN (NPAD/UFRN) pel
 - **EPI encoberto conta como ausente** quando a cabeça da pessoa é visível, como no colete laranja da obra.
 - **O "não" para colete é pouco confiável.** Na validação, entre as pessoas que o sistema julga (cabeça de 32 px ou mais), o detector achou 12 de 22 coletes anotados (55%) no limiar de 0,217: quase metade dos coletes passa despercebida e vira "não". Nem o tamanho da cabeça nem o da pessoa separa os casos confiáveis com esses poucos exemplos, então mantive a regra e registro a limitação.
 - **O limiar de confiança maximiza o F1 médio,** que pesa falsos positivos e falsos negativos igualmente. Numa aplicação de segurança, deixar de ver uma violação pode custar mais que um alarme falso, e o limiar deveria ser escolhido com quem opera o sistema.
-- **As anotações do SH17 têm erros.** Na validação, a revisão com o SAM 3 achou capacetes e coletes reais sem anotação que somam 14% e 30% dos anotados, então a precisão medida subestima a real.
+- **As anotações do SH17 têm erros.** Na validação, a revisão com o SAM 3 achou capacetes e coletes reais sem anotação que somam 14% e 30% dos anotados, então a precisão medida subestima a real. Corrigi só o treino, e só os casos claros; validação e teste ficaram como estavam, de propósito.
 - **Os polígonos não têm referência.** O SH17 não tem máscaras, então a qualidade dos polígonos foi checada contra as caixas e por amostragem visual, não medida.
 
 ## Próximos passos
 
 - Treinar em 1280 px, com a configuração em [configs/train_yolov8s_1280.yaml](configs/train_yolov8s_1280.yaml), para julgar pessoas pequenas como o homem de boné. Só aumentar a resolução na inferência melhora os objetos pequenos e piora os grandes (seção [SAM 3](#sam-3-polígonos-e-comparação)). Com 1280 px, o limite de 32 px de cabeça do rastreamento precisa ser recalibrado.
 - Gerar os polígonos de treino e teste (`python scripts\segment_sam3.py --splits test train`, cerca de 2 horas) e treinar um YOLOv8s-seg.
-- Corrigir as anotações apontadas pela revisão com o SAM 3 e rodar a revisão também no treino.
+- Retreinar com o treino corrigido ([configs/train_yolov8s_640_fixed.yaml](configs/train_yolov8s_640_fixed.yaml), cerca de 1h20) e comparar com o modelo atual na mesma validação e no mesmo teste.
 - Exportar o modelo para ONNX e TensorRT e rodá-lo em C++ ou num dispositivo embarcado como um NVIDIA Jetson. O TensorRT funde camadas e executa a rede fora do Python, o que deve reduzir o custo de lançar kernels, que domina o tempo com batch 1.
 - Gravar o vídeo anotado em paralelo ou com codificação por hardware, que hoje custa quase tanto quanto a rede.
 - Anotar quadros de vídeos reais para medir MOTA e IDF1 e quantificar a queda de desempenho fora do SH17.

@@ -17,7 +17,7 @@ The color of each person's box shows the helmet state: green for "yes" (sim), re
 - **Errors:** helmet recall goes from 22% on small objects to 86% on large ones, and reviewing the false positives turned up real helmets with no annotation in the dataset.
 - **Tracking:** stable IDs from start to finish in the warehouse video and no false helmet alarms in the two videos tested. The system only reports missing PPE when the person's head is large enough for the detector to see it.
 - **Speed, on an RTX 3060 Ti:** the network runs at about 61 FPS and the full pipeline, writing the annotated video, at 23–29 FPS in 1080p.
-- **SAM 3:** I generated segmentation polygons for the four classes from the boxes, for now on the validation set. Without any training, SAM 3 reached an AP50-95 of 0.605 on helmet and 0.596 on vest on the test set, against 0.303 and 0.244 for the fine-tuned YOLOv8s, but it takes 1.6 s per image. Used as a reviewer, it found real helmets and vests with no annotation in SH17.
+- **SAM 3:** I generated segmentation polygons for the four classes from the boxes, for now on the validation set. Without any training, SAM 3 reached an AP50-95 of 0.605 on helmet and 0.596 on vest on the test set, against 0.303 and 0.244 for the fine-tuned YOLOv8s, but it takes 1.6 s per image. Used as a reviewer, it found real helmets and vests with no annotation in SH17; on the training set, I reviewed the 283 candidates and fixed 92 labels.
 
 ## Structure
 
@@ -27,7 +27,7 @@ scripts/   one script per step, in the order of this README
 src/epi/   code used by the scripts: data, evaluation, polygons, tracking and plots
 reports/   versioned results: analyses, training record, metrics, comparisons and tracking reports
 slurm/     jobs for the NPAD cluster
-tests/     tests for PPE assignment, IoU matching, mAP, polygons and the photographer split
+tests/     tests for PPE assignment, IoU matching, mAP, polygons, the photographer split and the label fixes
 ```
 
 Data, weights, videos and training outputs live in `data/`, `models/` and `runs/`, which are not versioned; the commands below recreate everything. The trained weights are also available in a [Release](https://github.com/murilobby/epi-detection/releases/tag/pesos-v1).
@@ -48,7 +48,7 @@ The SAM 3 parts use transformers 5.27.0. The `facebook/sam3` checkpoint requires
 
 ## Automated tests
 
-The tests in `tests/` cover parts of the logic that does not depend on the model: assigning heads, helmets and vests to each person, smoothing the state over time, the IoU matching used in the evaluation, the mAP computation, the conversion of masks into polygons, and the photographer split. They run without a GPU or the weights, and GitHub Actions runs them on every push.
+The tests in `tests/` cover parts of the logic that does not depend on the model: assigning heads, helmets and vests to each person, smoothing the state over time, the IoU matching used in the evaluation, the mAP computation, the conversion of masks into polygons, the photographer split, and applying the label fixes. They run without a GPU or the weights, and GitHub Actions runs them on every push.
 
 ```powershell
 pip install pytest==9.2.0
@@ -239,6 +239,9 @@ python scripts\compare_detectors.py --split val --yolo yolov8s_640=$w@640 yolov8
 python scripts\zero_shot_sam3.py --split test --chosen reports\compare\choices_from_val.json
 python scripts\compare_detectors.py --split test --yolo yolov8s_640=$w@640 yolov8s_640_inf960=$w@960 yolov8s_640_inf1280=$w@1280
 python scripts\audit_labels_sam3.py --split val
+python scripts\zero_shot_sam3.py --split train --chosen reports\compare\choices_from_val.json --classes helmet safety-vest
+python scripts\audit_labels_sam3.py --split train
+python scripts\apply_label_fixes.py
 ```
 
 ### Polygons from the boxes
@@ -294,6 +297,19 @@ On the validation set:
 
 Counting only the real objects I reviewed, the validation set would have 14% more helmets and 30% more vests if they were annotated. Correct detections on them currently count as false positives, for both YOLOv8s and SAM 3, and the training set probably has similar omissions, which teach the model to ignore real vests.
 
+On the training set, I ran the same search and reviewed the 283 candidates one by one, on crops of the original photo. Before the review, a filter drops the detections that coincide with an SH17 annotation of another class (face guard, for helmets; safety suit or medical suit, for vests), which removed 37.
+
+| Suspect | Candidates | Fixed | Unchanged | Doubtful |
+|---|---:|---|---|---:|
+| Unannotated helmet | 127 | 37 added | 56 are not safety helmets | 34 |
+| Unannotated vest | 90 | 52 added | 14 are not reflective vests | 24 |
+| Unconfirmed helmet | 35 | 2 removed | 30 correct | 3 |
+| Unconfirmed vest | 31 | 1 removed | 26 correct | 4 |
+
+I only fixed the clear cases. The doubtful ones (blurry, dark, cut off at the edge, and long-sleeved reflective jackets, which SH17 does not make clear whether they count as vests) stayed as they were. The ones that are not PPE include hats, caps, motorcycle helmets, yellow backpacks and life vests. The three removals are two machine beacons annotated as helmets and a boot annotated as a vest, errors that are in the original XML files. The 92 fixes, with the box and the reason for each, are in [configs/label_fixes.csv](configs/label_fixes.csv), and the verdicts for all 283 candidates in [reports/label_review/train_review.csv](reports/label_review/train_review.csv) (R real, N not the PPE, D doubtful, K correct annotation, X wrong annotation).
+
+[scripts/apply_label_fixes.py](scripts/apply_label_fixes.py) generates `data/processed/sh17_epi_fixed`, with the same images and the labels of 61 training images changed. On the training set, helmets go from 648 to 683 (+5%) and vests from 370 to 421 (+14%), and images with a vest from 149 to 177. Validation and test remain unfixed: fixing them with SAM 3 candidates would favor SAM 3 in the comparison, and the retraining, with [configs/train_yolov8s_640_fixed.yaml](configs/train_yolov8s_640_fixed.yaml), has to be measured on the same sets as before.
+
 ## Cluster
 
 I also prepared the project for the NPAD/UFRN supercomputer, with the Slurm jobs in [slurm/](slurm). The dataset generated there is byte-for-byte identical to the one on my PC, checked with [scripts/dataset_fingerprint.py](scripts/dataset_fingerprint.py), which computes a SHA-256 of each part.
@@ -320,14 +336,14 @@ I thank the High Performance Computing Center of UFRN (NPAD/UFRN) for the comput
 - **Occluded PPE counts as absent** when the person's head is visible, like the orange vest at the construction site.
 - **A vest "no" is unreliable.** On the validation set, among the people the system judges (head of 32 px or more), the detector found 12 of 22 annotated vests (55%) at the 0.217 threshold: almost half of the vests are missed and become "no". Neither head size nor person size separates the reliable cases with so few examples, so I kept the rule and record the limitation.
 - **The confidence threshold maximizes mean F1,** which weighs false positives and false negatives equally. In a safety application, missing a violation may cost more than a false alarm, and the threshold should be chosen with whoever operates the system.
-- **SH17 annotations have errors.** On the validation set, the review with SAM 3 found real helmets and vests with no annotation amounting to 14% and 30% of the annotated ones, so measured precision underestimates the real one.
+- **SH17 annotations have errors.** On the validation set, the review with SAM 3 found real helmets and vests with no annotation amounting to 14% and 30% of the annotated ones, so measured precision underestimates the real one. I fixed only the training set, and only the clear cases; validation and test were left as they were, on purpose.
 - **The polygons have no reference.** SH17 has no masks, so polygon quality was checked against the boxes and by visual sampling, not measured.
 
 ## Next steps
 
 - Train at 1280 px, with the configuration in [configs/train_yolov8s_1280.yaml](configs/train_yolov8s_1280.yaml), to judge small people like the man in a cap. Only raising the resolution at inference improves small objects and worsens large ones (see [SAM 3](#sam-3-polygons-and-comparison)). At 1280 px, the tracking's 32 px head limit needs to be recalibrated.
 - Generate the training and test polygons (`python scripts\segment_sam3.py --splits test train`, about 2 hours) and train a YOLOv8s-seg.
-- Fix the annotations flagged by the SAM 3 review and run the review on the training set as well.
+- Retrain on the fixed training set ([configs/train_yolov8s_640_fixed.yaml](configs/train_yolov8s_640_fixed.yaml), about 1h20) and compare with the current model on the same validation and test sets.
 - Export the model to ONNX and TensorRT and run it in C++ or on an embedded device such as an NVIDIA Jetson. TensorRT merges layers and runs the network outside Python, which should reduce the kernel launch cost that dominates the time at batch 1.
 - Write the annotated video in parallel or with hardware encoding, which today costs almost as much as the network.
 - Annotate frames from real videos to measure MOTA and IDF1 and quantify the performance drop outside SH17.

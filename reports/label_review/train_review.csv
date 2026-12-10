@@ -1,0 +1,284 @@
+group,tile,stem,class_name,kind,conf,best_iou,x0,y0,x1,y1,verdict,note
+helmet_sem_anotacao,1,pexels-photo-544966,helmet,objeto sem anotação,0.9782,0.0000,0.2600,0.1148,0.3851,0.3767,R,capacete azul
+helmet_sem_anotacao,2,pexels-photo-6474494,helmet,objeto sem anotação,0.9730,0.0000,0.4962,0.4269,0.6862,0.5221,R,
+helmet_sem_anotacao,3,pexels-photo-6474453,helmet,objeto sem anotação,0.9668,0.0000,0.3857,0.1118,0.6537,0.3877,R,
+helmet_sem_anotacao,4,pexels-photo-17410734,helmet,objeto sem anotação,0.9660,0.0000,0.6683,0.2651,0.8252,0.3433,R,
+helmet_sem_anotacao,5,pexels-photo-6474463,helmet,objeto sem anotação,0.9624,0.0000,0.4315,0.3212,0.6475,0.4281,R,"mãos no capacete, na cabeça"
+helmet_sem_anotacao,6,work-chinese-industrial-professional,helmet,objeto sem anotação,0.9594,0.0000,0.7022,0.3042,0.7880,0.4002,R,
+helmet_sem_anotacao,7,work-chinese-industrial-professional,helmet,objeto sem anotação,0.9585,0.0000,0.8393,0.2346,0.9429,0.3546,R,
+helmet_sem_anotacao,8,pexels-photo-6712989,helmet,objeto sem anotação,0.9579,0.0000,0.1922,0.0376,0.3475,0.2320,N,"capacete colonial (mũ cối), não é de proteção industrial"
+helmet_sem_anotacao,9,pexels-photo-6474481,helmet,objeto sem anotação,0.9578,0.0000,0.4566,0.0978,0.5699,0.2165,R,
+helmet_sem_anotacao,10,pexels-photo-3818529,helmet,objeto sem anotação,0.9560,0.0000,0.3212,0.2599,0.3796,0.3400,N,capacete de moto na prateleira
+helmet_sem_anotacao,11,pexels-photo-6474493,helmet,objeto sem anotação,0.9556,0.0000,0.4400,0.1830,0.5781,0.2459,R,
+helmet_sem_anotacao,12,pexels-photo-6474449,helmet,objeto sem anotação,0.9541,0.0000,0.4163,0.2010,0.6265,0.3017,R,
+helmet_sem_anotacao,13,pexels-photo-3818529,helmet,objeto sem anotação,0.9536,0.0000,0.3922,0.2640,0.4428,0.3414,N,capacete de moto
+helmet_sem_anotacao,14,pexels-photo-6474460,helmet,objeto sem anotação,0.9533,0.0000,0.3909,0.1445,0.5360,0.2149,R,
+helmet_sem_anotacao,15,pexels-photo-3377223,helmet,objeto sem anotação,0.9526,0.0000,0.6598,0.3699,0.7489,0.4776,N,capacete colonial
+helmet_sem_anotacao,16,pexels-photo-6474493,helmet,objeto sem anotação,0.9500,0.0000,0.2173,0.6593,0.2992,0.7064,D,"capacete laranja sobre caixa, não usado"
+helmet_sem_anotacao,17,pexels-photo-14189335,helmet,objeto sem anotação,0.9492,0.0000,0.3766,0.0339,0.6066,0.2753,R,
+helmet_sem_anotacao,18,pexels-photo-6474475,helmet,objeto sem anotação,0.9483,0.0000,0.3413,0.2156,0.7156,0.3950,R,
+helmet_sem_anotacao,19,pexels-photo-16358481,helmet,objeto sem anotação,0.9462,0.0000,0.0614,0.0566,0.2283,0.1439,D,"capacete com cobertura trançada, natureza incerta"
+helmet_sem_anotacao,20,pexels-photo-3377223,helmet,objeto sem anotação,0.9428,0.0000,0.5161,0.1881,0.5552,0.2444,R,"desfocado, forma clara"
+helmet_sem_anotacao,21,pexels-photo-6474481,helmet,objeto sem anotação,0.9419,0.0000,0.3078,0.9290,0.3731,1.0019,D,"capacete sobre caixa, não usado"
+helmet_sem_anotacao,22,pexels-photo-6474507,helmet,objeto sem anotação,0.9416,0.0000,0.5423,0.4512,0.6213,0.4899,R,
+helmet_sem_anotacao,23,pexels-photo-3855222,helmet,objeto sem anotação,0.9388,0.0000,0.8422,0.1078,0.8871,0.1696,N,capacete de moto
+helmet_sem_anotacao,24,pexels-photo-6129599,helmet,objeto sem anotação,0.9381,0.0000,0.5827,0.2376,0.6311,0.3023,N,capacete de moto
+helmet_sem_anotacao,25,pexels-photo-10682438,helmet,objeto sem anotação,0.9376,0.0000,0.2356,0.0096,0.7755,0.2771,R,
+helmet_sem_anotacao,26,pexels-photo-3855222,helmet,objeto sem anotação,0.9369,0.0000,0.8948,0.1095,0.9348,0.1758,N,capacete de moto
+helmet_sem_anotacao,27,work-chinese-industrial-professional,helmet,objeto sem anotação,0.9365,0.0000,0.5812,0.2987,0.6329,0.3946,R,"ao fundo, desfocado"
+helmet_sem_anotacao,28,pexels-photo-3377223,helmet,objeto sem anotação,0.9362,0.0000,0.7949,0.3745,0.8763,0.4564,N,capacete colonial
+helmet_sem_anotacao,29,work-chinese-industrial-professional,helmet,objeto sem anotação,0.9293,0.0000,0.3830,0.2671,0.4411,0.3427,R,"ao fundo, desfocado"
+helmet_sem_anotacao,30,pexels-photo-8853541,helmet,objeto sem anotação,0.9151,0.0000,0.8923,0.7021,0.9441,0.7326,D,"capacete sobre caixa, não usado"
+helmet_sem_anotacao,31,pexels-photo-14189334,helmet,objeto sem anotação,0.9144,0.0000,0.4889,0.2991,0.6024,0.3613,R,
+helmet_sem_anotacao,32,pexels-photo-4956920,helmet,objeto sem anotação,0.9133,0.0000,0.6314,0.4169,0.6619,0.4504,R,
+helmet_sem_anotacao,33,pexels-photo-15794743,helmet,objeto sem anotação,0.9124,0.0000,0.6868,0.2626,0.7222,0.3032,R,
+helmet_sem_anotacao,34,pexels-photo-6129599,helmet,objeto sem anotação,0.9123,0.0000,0.1886,0.1105,0.2188,0.1565,N,capacete de moto pendurado
+helmet_sem_anotacao,35,pexels-photo-14053429,helmet,objeto sem anotação,0.9122,0.0000,0.3020,0.4747,0.3645,0.5372,R,
+helmet_sem_anotacao,36,pexels-photo-6474449,helmet,objeto sem anotação,0.9110,0.0000,0.0031,0.8950,0.1199,0.9647,D,"capacete sobre caixa, não usado"
+helmet_sem_anotacao,37,pexels-photo-3855344,helmet,objeto sem anotação,0.9059,0.0000,0.2708,0.3005,0.3217,0.3672,N,capacete de moto
+helmet_sem_anotacao,38,pexels-photo-10615318,helmet,objeto sem anotação,0.9015,0.0000,0.3723,0.3478,0.3884,0.3718,R,
+helmet_sem_anotacao,39,pexels-photo-14846150,helmet,objeto sem anotação,0.9010,0.0000,0.5606,0.3541,0.5867,0.3806,R,"aba larga, imagem granulada"
+helmet_sem_anotacao,40,pexels-photo-5493670,helmet,objeto sem anotação,0.8995,0.0000,0.4175,0.4271,0.4805,0.4686,N,nada visível na caixa
+helmet_sem_anotacao,41,pexels-photo-3855333,helmet,objeto sem anotação,0.8994,0.0000,0.7045,0.0680,0.7565,0.1406,N,capacete de moto
+helmet_sem_anotacao,42,pexels-photo-8697717,helmet,objeto sem anotação,0.8994,0.0000,0.6079,0.5971,0.6505,0.6180,R,
+helmet_sem_anotacao,43,pexels-photo-14367441,helmet,objeto sem anotação,0.8967,0.0000,0.8248,0.8109,0.8654,0.8295,R,
+helmet_sem_anotacao,44,pexels-photo-14013154,helmet,objeto sem anotação,0.8921,0.0000,0.1418,0.8531,0.1642,0.8886,N,chapéu cônico
+helmet_sem_anotacao,45,pexels-photo-3855333,helmet,objeto sem anotação,0.8872,0.0000,0.7614,0.0768,0.8061,0.1522,N,capacete de moto
+helmet_sem_anotacao,46,pexels-photo-6196239,helmet,objeto sem anotação,0.8869,0.0000,0.4747,0.2991,0.5496,0.3343,N,boné
+helmet_sem_anotacao,47,pexels-photo-6129610,helmet,objeto sem anotação,0.8783,0.0000,0.0682,0.3282,0.1201,0.3868,N,carenagem de moto
+helmet_sem_anotacao,48,work-chinese-industrial-professional,helmet,objeto sem anotação,0.8774,0.0000,0.4347,0.1678,0.5706,0.3189,R,
+helmet_sem_anotacao,49,pexels-photo-14846150,helmet,objeto sem anotação,0.8773,0.0000,0.3114,0.3447,0.3329,0.3695,R,
+helmet_sem_anotacao,50,pexels-photo-3377222,helmet,objeto sem anotação,0.8763,0.0000,0.3083,0.4241,0.3870,0.4560,N,capacete colonial
+helmet_sem_anotacao,51,pexels-photo-8961527,helmet,objeto sem anotação,0.8740,0.0000,0.4352,-0.0011,0.5764,0.0195,D,"cortado na borda, não dá para ver"
+helmet_sem_anotacao,52,pexels-photo-8961339,helmet,objeto sem anotação,0.8739,0.0000,0.5173,0.4350,0.5465,0.4710,D,muito desfocado
+helmet_sem_anotacao,53,pexels-photo-9272138,helmet,objeto sem anotação,0.8729,0.0000,0.6181,0.3336,0.6784,0.3633,R,
+helmet_sem_anotacao,54,work-chinese-industrial-professional,helmet,objeto sem anotação,0.8720,0.0000,0.5604,0.2401,0.5866,0.3231,D,"capacete ao fundo, caixa só da parte visível"
+helmet_sem_anotacao,55,pexels-photo-9272138,helmet,objeto sem anotação,0.8719,0.0000,0.4017,0.3459,0.4622,0.3746,R,
+helmet_sem_anotacao,56,pexels-photo-14013154,helmet,objeto sem anotação,0.8709,0.0000,0.1874,0.8070,0.2046,0.8356,N,chapéu cônico
+helmet_sem_anotacao,57,pexels-photo-3818583,helmet,objeto sem anotação,0.8640,0.0000,0.7166,0.2614,0.7468,0.3120,N,capacete de moto
+helmet_sem_anotacao,58,pexels-photo-4981770,helmet,objeto sem anotação,0.8613,0.0000,0.4283,0.1323,0.5259,0.1628,D,não dá para confirmar o capacete
+helmet_sem_anotacao,59,pexels-photo-14846150,helmet,objeto sem anotação,0.8589,0.0000,0.4495,0.4699,0.4717,0.4936,R,
+helmet_sem_anotacao,60,pexels-photo-14578285,helmet,objeto sem anotação,0.8588,0.0000,0.3902,0.4629,0.4142,0.4897,N,boné
+helmet_sem_anotacao,61,pexels-photo-585418,helmet,objeto sem anotação,0.8586,0.0000,0.6002,0.2921,0.7385,0.5200,D,"silhueta, não dá para dizer"
+helmet_sem_anotacao,62,pexels-photo-5894220,helmet,objeto sem anotação,0.8538,0.0000,0.5186,0.7723,0.6036,0.8617,N,capacete militar antigo entre entulho
+helmet_sem_anotacao,63,pexels-photo-12956301,helmet,objeto sem anotação,0.8526,0.0000,0.4195,0.6171,0.4436,0.6463,R,
+helmet_sem_anotacao,64,work-chinese-industrial-professional,helmet,objeto sem anotação,0.8520,0.0272,0.1604,0.2781,0.1984,0.3392,D,"ao fundo, muito desfocado e encoberto"
+helmet_sem_anotacao,65,pexels-photo-586068,helmet,objeto sem anotação,0.8509,0.0000,0.9723,0.6628,1.0013,0.6994,D,silhueta cortada na borda
+helmet_sem_anotacao,66,pexels-photo-9300985,helmet,objeto sem anotação,0.8508,0.0000,0.4825,0.2786,0.5004,0.3024,R,
+helmet_sem_anotacao,67,pexels-photo-14013154,helmet,objeto sem anotação,0.8475,0.0000,0.2775,0.7005,0.2939,0.7211,N,chapéu cônico
+helmet_sem_anotacao,68,pexels-photo-5493654,helmet,objeto sem anotação,0.8452,0.0000,0.6556,0.1448,0.7263,0.1851,R,
+helmet_sem_anotacao,69,pexels-photo-8105627,helmet,objeto sem anotação,0.8443,0.0000,0.5953,0.2195,0.6883,0.3515,N,chapéu de apicultor
+helmet_sem_anotacao,70,pexels-photo-4488645,helmet,objeto sem anotação,0.8426,0.0000,0.3799,0.5974,0.4487,0.6715,D,"objeto escuro na mesa, no escuro"
+helmet_sem_anotacao,71,pexels-photo-14013154,helmet,objeto sem anotação,0.8413,0.0000,0.2343,0.7470,0.2540,0.7723,N,chapéu cônico
+helmet_sem_anotacao,72,pexels-photo-4481531,helmet,objeto sem anotação,0.8401,0.0000,0.3221,0.6466,0.3723,0.6967,N,boné
+helmet_sem_anotacao,73,pexels-photo-8853503,helmet,objeto sem anotação,0.8373,0.0000,0.2640,-0.0005,0.3103,0.0784,D,objeto vermelho na borda
+helmet_sem_anotacao,74,pexels-photo-14013154,helmet,objeto sem anotação,0.8331,0.0000,0.3165,0.6748,0.3341,0.7060,N,chapéu cônico
+helmet_sem_anotacao,75,pexels-photo-14013154,helmet,objeto sem anotação,0.8319,0.0000,0.3600,0.6007,0.3735,0.6230,N,chapéu cônico
+helmet_sem_anotacao,76,pexels-photo-16747104,helmet,objeto sem anotação,0.8281,0.0000,0.6127,0.1496,0.6524,0.1660,N,boné
+helmet_sem_anotacao,77,pexels-photo-14013167,helmet,objeto sem anotação,0.8239,0.0000,0.0874,0.8676,0.1118,0.8993,N,chapéu cônico
+helmet_sem_anotacao,78,pexels-photo-14013154,helmet,objeto sem anotação,0.8234,0.0000,0.3745,0.5658,0.3902,0.5925,N,chapéu cônico
+helmet_sem_anotacao,79,pexels-photo-14013167,helmet,objeto sem anotação,0.8168,0.0000,0.3370,0.5208,0.3530,0.5453,N,chapéu cônico
+helmet_sem_anotacao,80,construction-site-build-construction-work-159358,helmet,objeto sem anotação,0.8167,0.0000,0.2878,0.1425,0.3003,0.1588,D,muito desfocado
+helmet_sem_anotacao,81,pexels-photo-14013167,helmet,objeto sem anotação,0.8049,0.0000,0.1329,0.8125,0.1550,0.8441,N,chapéu cônico
+helmet_sem_anotacao,82,pexels-photo-17410739,helmet,objeto sem anotação,0.8015,0.0000,0.7922,0.7540,0.8215,0.7839,D,"objeto no chão, não dá para confirmar"
+helmet_sem_anotacao,83,pexels-photo-4956911,helmet,objeto sem anotação,0.8008,0.0000,0.8629,0.3469,0.8775,0.3634,D,desfocado
+helmet_sem_anotacao,84,pexels-photo-2383650,helmet,objeto sem anotação,0.8004,0.0000,0.3176,0.1948,0.3287,0.2102,N,"cabelo grisalho, sem capacete"
+helmet_sem_anotacao,85,pexels-photo-14013167,helmet,objeto sem anotação,0.8001,0.0000,0.1804,0.7562,0.2024,0.7870,N,chapéu cônico
+helmet_sem_anotacao,86,pexels-photo-585419,helmet,objeto sem anotação,0.7964,0.0000,0.9553,0.6183,0.9874,0.6748,D,desfocado atrás de vergalhões
+helmet_sem_anotacao,87,pexels-photo-6712999,helmet,objeto sem anotação,0.7952,0.0000,0.1304,-0.0003,0.3284,0.0150,D,cortado na borda
+helmet_sem_anotacao,88,pexels-photo-8697717,helmet,objeto sem anotação,0.7950,0.0000,0.4723,0.6936,0.5060,0.7081,D,parece boné ou chapéu de tecido
+helmet_sem_anotacao,89,pexels-photo-15947587,helmet,objeto sem anotação,0.7945,0.0000,0.1037,0.6327,0.1129,0.6440,R,"pequeno, forma clara"
+helmet_sem_anotacao,90,pexels-photo-14013167,helmet,objeto sem anotação,0.7940,0.0000,0.2346,0.6987,0.2547,0.7259,N,chapéu cônico
+helmet_sem_anotacao,91,pexels-photo-14013156,helmet,objeto sem anotação,0.7838,0.0000,0.5176,0.7140,0.5327,0.7343,N,chapéu cônico
+helmet_sem_anotacao,92,pexels-photo-4386121,helmet,objeto sem anotação,0.7835,0.0000,0.6171,0.3772,0.6914,0.4353,D,atrás do vidro
+helmet_sem_anotacao,93,pexels-photo-14008091,helmet,objeto sem anotação,0.7828,0.0000,0.2075,0.4946,0.2360,0.5715,N,"objeto verde, não é capacete"
+helmet_sem_anotacao,94,pexels-photo-10615318,helmet,objeto sem anotação,0.7784,0.0000,0.8849,0.6277,0.8990,0.6500,N,capacete de moto
+helmet_sem_anotacao,95,pexels-photo-3818583,helmet,objeto sem anotação,0.7758,0.0000,0.6714,0.2581,0.7101,0.3062,N,capacete de moto
+helmet_sem_anotacao,96,pexels-photo-16547816,helmet,objeto sem anotação,0.7729,0.0000,0.8130,0.6257,0.8312,0.6377,D,chapéu de tecido com aba
+helmet_sem_anotacao,97,pexels-photo-4956918,helmet,objeto sem anotação,0.7725,0.0000,0.8332,0.7983,0.8629,0.8342,N,fivela ou peça amarela
+helmet_sem_anotacao,98,pexels-photo-14013167,helmet,objeto sem anotação,0.7722,0.0000,0.3209,0.5462,0.3356,0.5669,N,chapéu cônico
+helmet_sem_anotacao,99,pexels-photo-8105627,helmet,objeto sem anotação,0.7703,0.0000,0.6929,0.2070,0.7890,0.3356,N,véu de apicultor
+helmet_sem_anotacao,100,pexels-photo-15483316,helmet,objeto sem anotação,0.7700,0.0000,0.1128,0.3874,0.1328,0.3957,R,
+helmet_sem_anotacao,101,pexels-photo-5579584,helmet,objeto sem anotação,0.7700,0.0000,0.5416,0.2853,0.5755,0.3027,R,
+helmet_sem_anotacao,102,pexels-photo-14367440,helmet,objeto sem anotação,0.7654,0.0000,0.2854,0.7014,0.3165,0.7208,D,"capacete sobre viga, não usado"
+helmet_sem_anotacao,103,pexels-photo-4956916,helmet,objeto sem anotação,0.7640,0.0000,-0.0003,0.5845,0.0794,0.6772,D,objeto amarelo na borda
+helmet_sem_anotacao,104,pexels-photo-16547816,helmet,objeto sem anotação,0.7592,0.0000,0.9217,0.6538,0.9392,0.6668,D,"escuro, não dá para confirmar"
+helmet_sem_anotacao,105,pexels-photo-14013167,helmet,objeto sem anotação,0.7581,0.0000,0.2762,0.6619,0.2940,0.6947,N,chapéu cônico
+helmet_sem_anotacao,106,pexels-photo-4732346,helmet,objeto sem anotação,0.7562,0.0000,0.4881,0.4614,0.5446,0.4917,N,boné
+helmet_sem_anotacao,107,pexels-photo-15141659,helmet,objeto sem anotação,0.7555,0.0000,0.5989,0.5938,0.6243,0.6081,D,"escuro, pode ser boné com óculos"
+helmet_sem_anotacao,108,pexels-photo-176342,helmet,objeto sem anotação,0.7548,0.0000,0.4404,0.7634,0.4517,0.7797,D,silhueta
+helmet_sem_anotacao,109,work-chinese-industrial-professional,helmet,objeto sem anotação,0.7544,0.2168,0.1211,0.2047,0.1608,0.3088,N,parte de um capacete já anotado
+helmet_sem_anotacao,110,pexels-photo-4488638,helmet,objeto sem anotação,0.7508,0.0000,0.4477,0.4064,0.4816,0.4515,N,máscara de solda
+helmet_sem_anotacao,111,pexels-photo-13914845,helmet,objeto sem anotação,0.7460,0.0000,0.5438,0.8379,0.5701,0.8614,N,boné
+helmet_sem_anotacao,112,pexels-photo-4956918,helmet,objeto sem anotação,0.7427,0.0000,0.9836,0.9042,1.0002,1.0001,D,objeto amarelo na borda
+helmet_sem_anotacao,113,pexels-photo-4956911,helmet,objeto sem anotação,0.7390,0.0000,0.6485,0.3733,0.6654,0.3955,D,"ao fundo, desfocado"
+helmet_sem_anotacao,114,pexels-photo-280076,helmet,objeto sem anotação,0.7353,0.0000,0.1747,0.3419,0.2750,0.4586,D,"capacete de bombeiro, fora do escopo claro"
+helmet_sem_anotacao,115,pexels-photo-1638882,helmet,objeto sem anotação,0.7329,0.0000,0.5283,0.4483,0.5423,0.4624,N,boné
+helmet_sem_anotacao,116,pexels-photo-3377222,helmet,objeto sem anotação,0.7327,0.0000,0.4131,0.4389,0.4831,0.4679,N,boné
+helmet_sem_anotacao,117,pexels-photo-14013156,helmet,objeto sem anotação,0.7323,0.0000,0.5374,0.7258,0.5502,0.7405,N,chapéu cônico
+helmet_sem_anotacao,118,pexels-photo-5894220,helmet,objeto sem anotação,0.7308,0.0000,0.3780,0.3211,0.4215,0.3632,N,capacete esportivo na prateleira
+helmet_sem_anotacao,119,pexels-photo-280076,helmet,objeto sem anotação,0.7306,0.0000,0.2559,0.2947,0.3400,0.4996,D,"capacete de bombeiro, fora do escopo claro"
+helmet_sem_anotacao,120,pexels-photo-4206049,helmet,objeto sem anotação,0.7304,0.0000,0.5557,-0.0011,0.6158,0.0229,D,cortado na borda
+helmet_sem_anotacao,121,pexels-photo-5648425,helmet,objeto sem anotação,0.7265,0.0000,0.1880,0.0933,0.2009,0.1098,D,muito desfocado
+helmet_sem_anotacao,122,pexels-photo-14013156,helmet,objeto sem anotação,0.7245,0.0000,0.5668,0.7721,0.5819,0.7890,N,chapéu cônico
+helmet_sem_anotacao,123,pexels-photo-6713008,helmet,objeto sem anotação,0.7237,0.0000,0.8528,0.5731,0.9739,0.7086,N,capacete colonial
+helmet_sem_anotacao,124,pexels-photo-14013156,helmet,objeto sem anotação,0.7151,0.0000,0.6255,0.8164,0.6416,0.8358,N,chapéu cônico
+helmet_sem_anotacao,125,pexels-photo-8853499,helmet,objeto sem anotação,0.7091,0.0000,0.1823,-0.0026,0.2324,0.0599,D,boné cortado na borda
+helmet_sem_anotacao,126,pexels-photo-14013156,helmet,objeto sem anotação,0.7017,0.0000,0.6032,0.8201,0.6170,0.8356,N,chapéu de sol
+helmet_sem_anotacao,127,pexels-photo-14013167,helmet,objeto sem anotação,0.7013,0.0000,0.0852,0.3982,0.0977,0.4132,N,chapéu de sol
+helmet_sem_confirmacao,1,pexels-photo-10101932,helmet,anotação sem confirmação,,0.1929,0.3896,0.2889,0.3981,0.3014,K,capacete amarelo visto de cima
+helmet_sem_confirmacao,2,pexels-photo-12831620,helmet,anotação sem confirmação,,0.2439,0.0819,0.7459,0.0853,0.7527,K,capacete branco
+helmet_sem_confirmacao,3,pexels-photo-12831620,helmet,anotação sem confirmação,,0.2931,0.1241,0.8607,0.1283,0.8668,K,capacete pequeno em trabalhador de colete laranja
+helmet_sem_confirmacao,4,pexels-photo-12831620,helmet,anotação sem confirmação,,0.0000,0.0102,0.8654,0.0135,0.8709,K,capacete pequeno em trabalhador de colete laranja
+helmet_sem_confirmacao,5,pexels-photo-13376117,helmet,anotação sem confirmação,,0.2105,0.1381,0.6138,0.1423,0.6197,K,capacete azul desfocado
+helmet_sem_confirmacao,6,pexels-photo-13376117,helmet,anotação sem confirmação,,0.0000,0.4266,0.5349,0.4293,0.5395,K,capacete azul em trabalhador de colete
+helmet_sem_confirmacao,7,pexels-photo-13376117,helmet,anotação sem confirmação,,0.0000,0.4208,0.5382,0.4231,0.5411,K,capacete azul em trabalhador de colete
+helmet_sem_confirmacao,8,pexels-photo-13376117,helmet,anotação sem confirmação,,0.0000,0.4186,0.5360,0.4205,0.5409,K,capacete azul em trabalhador de colete
+helmet_sem_confirmacao,9,pexels-photo-13376117,helmet,anotação sem confirmação,,0.0000,0.4165,0.5378,0.4187,0.5407,K,capacete azul em trabalhador de colete
+helmet_sem_confirmacao,10,pexels-photo-13376117,helmet,anotação sem confirmação,,0.0000,0.4930,0.5349,0.4950,0.5387,K,capacete azul em trabalhador de colete
+helmet_sem_confirmacao,11,pexels-photo-13376117,helmet,anotação sem confirmação,,0.0000,0.4844,0.5345,0.4863,0.5380,K,capacete azul em trabalhador de colete
+helmet_sem_confirmacao,12,pexels-photo-13376117,helmet,anotação sem confirmação,,0.0000,0.6740,0.6825,0.6766,0.6865,K,capacete amarelo
+helmet_sem_confirmacao,13,pexels-photo-13376117,helmet,anotação sem confirmação,,0.1976,0.6693,0.3527,0.6727,0.3571,K,capacete cinza em trabalhador de colete
+helmet_sem_confirmacao,14,pexels-photo-13376117,helmet,anotação sem confirmação,,0.0000,0.7136,0.3792,0.7168,0.3833,K,capacete amarelo desfocado
+helmet_sem_confirmacao,15,pexels-photo-13376117,helmet,anotação sem confirmação,,0.0000,0.7347,0.3838,0.7375,0.3877,K,capacete amarelado em trabalhador de colete
+helmet_sem_confirmacao,16,pexels-photo-13376117,helmet,anotação sem confirmação,,0.0000,0.8367,0.5404,0.8390,0.5435,K,capacete branco
+helmet_sem_confirmacao,17,pexels-photo-13376117,helmet,anotação sem confirmação,,0.0000,0.7985,0.5404,0.8004,0.5439,K,capacete branco
+helmet_sem_confirmacao,18,pexels-photo-13376117,helmet,anotação sem confirmação,,0.0000,0.7671,0.6583,0.7689,0.6629,X,giroflex laranja na cabine do guindaste
+helmet_sem_confirmacao,19,pexels-photo-13376117,helmet,anotação sem confirmação,,0.0000,0.6689,0.6708,0.6719,0.6755,K,capacete laranja
+helmet_sem_confirmacao,20,pexels-photo-13376117,helmet,anotação sem confirmação,,0.1986,0.6832,0.6567,0.6862,0.6609,K,capacete laranja em trabalhador de colete
+helmet_sem_confirmacao,21,pexels-photo-13376117,helmet,anotação sem confirmação,,0.0000,0.6331,0.6698,0.6360,0.6746,X,giroflex aceso na máquina amarela
+helmet_sem_confirmacao,22,pexels-photo-13376117,helmet,anotação sem confirmação,,0.0000,0.3857,0.5380,0.3882,0.5424,K,capacete amarelo
+helmet_sem_confirmacao,23,pexels-photo-13376117,helmet,anotação sem confirmação,,0.0000,0.4320,0.4342,0.4336,0.4373,K,capacete amarelo
+helmet_sem_confirmacao,24,pexels-photo-13376117,helmet,anotação sem confirmação,,0.0000,0.4222,0.4345,0.4246,0.4378,K,capacete amarelo
+helmet_sem_confirmacao,25,pexels-photo-13376117,helmet,anotação sem confirmação,,0.0000,0.6981,0.5737,0.7001,0.5777,D,"azul em trabalhador agachado, pode ser boné"
+helmet_sem_confirmacao,26,pexels-photo-13376117,helmet,anotação sem confirmação,,0.2469,0.7003,0.5567,0.7032,0.5607,K,capacete azul
+helmet_sem_confirmacao,27,pexels-photo-13376117,helmet,anotação sem confirmação,,0.0000,0.7256,0.6719,0.7281,0.6750,D,capacete vermelho largado sobre a lança
+helmet_sem_confirmacao,28,pexels-photo-15190641,helmet,anotação sem confirmação,,0.0110,0.6725,0.5617,0.7056,0.5965,K,capacete branco sob os cabos
+helmet_sem_confirmacao,29,pexels-photo-16547816,helmet,anotação sem confirmação,,0.2598,0.4613,0.6290,0.4749,0.6384,K,capacete cinza visto de trás
+helmet_sem_confirmacao,30,pexels-photo-17886376,helmet,anotação sem confirmação,,0.2899,0.5021,0.5616,0.5055,0.5667,D,cúpula vermelha no topo de um poste
+helmet_sem_confirmacao,31,pexels-photo-2566850,helmet,anotação sem confirmação,,0.0000,0.5088,0.6640,0.5115,0.6670,K,capacete branco
+helmet_sem_confirmacao,32,pexels-photo-2566850,helmet,anotação sem confirmação,,0.0000,0.5908,0.7298,0.5930,0.7333,K,capacete branco
+helmet_sem_confirmacao,33,pexels-photo-2566850,helmet,anotação sem confirmação,,0.0000,0.5623,0.7233,0.5647,0.7258,K,capacete branco
+helmet_sem_confirmacao,34,pexels-photo-2566850,helmet,anotação sem confirmação,,0.0000,0.5487,0.7220,0.5507,0.7252,K,capacete branco
+helmet_sem_confirmacao,35,pexels-photo-2566850,helmet,anotação sem confirmação,,0.0000,0.5557,0.7288,0.5582,0.7312,K,capacete branco
+safety-vest_sem_anotacao,1,pexels-photo-3009799,safety-vest,objeto sem anotação,0.9776,0.0000,-0.0012,-0.0024,0.2050,0.5300,R,"colete amarelo, cortado na borda esquerda"
+safety-vest_sem_anotacao,2,pexels-photo-15483317,safety-vest,objeto sem anotação,0.9746,0.0000,0.4148,0.6073,0.5838,0.8055,R,colete amarelo em técnico na torre
+safety-vest_sem_anotacao,3,pexels-photo-15483316,safety-vest,objeto sem anotação,0.9724,0.0000,0.6436,0.5811,0.8083,0.7667,R,colete amarelo em técnico na torre
+safety-vest_sem_anotacao,4,pexels-photo-3009799,safety-vest,objeto sem anotação,0.9680,0.0000,0.5215,0.3865,0.6669,0.7258,R,colete laranja
+safety-vest_sem_anotacao,5,pexels-photo-8943066,safety-vest,objeto sem anotação,0.9654,0.0000,0.4524,0.2667,0.6432,0.7127,R,colete amarelo
+safety-vest_sem_anotacao,6,pexels-photo-4254168,safety-vest,objeto sem anotação,0.9635,0.0000,0.7445,0.3884,1.0013,0.8181,R,"colete amarelo, cortado na borda direita"
+safety-vest_sem_anotacao,7,pexels-photo-3009799,safety-vest,objeto sem anotação,0.9621,0.0000,0.7389,0.3205,0.9234,0.7033,R,colete laranja
+safety-vest_sem_anotacao,8,pexels-photo-14367425,safety-vest,objeto sem anotação,0.9616,0.0000,0.8171,0.4617,0.9675,0.6224,R,colete verde de costas
+safety-vest_sem_anotacao,9,pexels-photo-4254169,safety-vest,objeto sem anotação,0.9609,0.0000,0.5661,0.4081,0.7783,0.8722,R,colete amarelo
+safety-vest_sem_anotacao,10,pexels-photo-14367421,safety-vest,objeto sem anotação,0.9600,0.0000,0.7112,0.4775,0.8716,0.6358,R,colete verde de costas
+safety-vest_sem_anotacao,11,pexels-photo-4254166,safety-vest,objeto sem anotação,0.9559,0.0000,0.5965,0.3599,0.7617,0.6893,R,colete amarelo
+safety-vest_sem_anotacao,12,pexels-photo-4254161,safety-vest,objeto sem anotação,0.9551,0.0000,0.4972,0.4905,0.6573,0.8019,R,colete amarelo
+safety-vest_sem_anotacao,13,pexels-photo-4254171,safety-vest,objeto sem anotação,0.9551,0.0000,0.6864,0.3253,0.8685,0.6643,R,colete amarelo
+safety-vest_sem_anotacao,14,pexels-photo-4254158,safety-vest,objeto sem anotação,0.9540,0.0000,0.8143,0.4123,0.9099,0.5992,R,colete amarelo
+safety-vest_sem_anotacao,15,pexels-photo-14189334,safety-vest,objeto sem anotação,0.9537,0.0000,0.4077,0.3834,0.5910,0.5634,R,"colete com faixas em X, foto em preto e branco"
+safety-vest_sem_anotacao,16,pexels-photo-4254160,safety-vest,objeto sem anotação,0.9536,0.0000,0.5811,0.4264,0.7438,0.7575,R,colete amarelo
+safety-vest_sem_anotacao,17,pexels-photo-4254167,safety-vest,objeto sem anotação,0.9482,0.0000,0.7078,0.6348,0.8068,0.8573,R,colete amarelo
+safety-vest_sem_anotacao,18,pexels-photo-4254157,safety-vest,objeto sem anotação,0.9471,0.0000,0.3538,0.4456,0.6095,0.9990,R,colete amarelo
+safety-vest_sem_anotacao,19,pexels-photo-3009799,safety-vest,objeto sem anotação,0.9449,0.0000,0.5966,0.6126,0.8020,0.9715,R,colete laranja
+safety-vest_sem_anotacao,20,pexels-photo-15923439,safety-vest,objeto sem anotação,0.9402,0.0000,0.6767,0.4704,0.7281,0.5844,R,colete vermelho com faixas
+safety-vest_sem_anotacao,21,pexels-photo-14367421,safety-vest,objeto sem anotação,0.9382,0.0000,0.4796,0.5128,0.5385,0.6282,R,"colete sob jaqueta aberta, faixa visível"
+safety-vest_sem_anotacao,22,pexels-photo-15923439,safety-vest,objeto sem anotação,0.9376,0.0000,0.4830,0.4718,0.5328,0.5846,R,colete verde
+safety-vest_sem_anotacao,23,pexels-photo-15483317,safety-vest,objeto sem anotação,0.9370,0.0000,0.5004,0.3317,0.5984,0.4350,R,colete em técnico na torre
+safety-vest_sem_anotacao,24,pexels-photo-14367425,safety-vest,objeto sem anotação,0.9368,0.0000,0.4496,0.5050,0.5214,0.6302,R,"colete sob jaqueta aberta, faixa visível"
+safety-vest_sem_anotacao,25,pexels-photo-14989326,safety-vest,objeto sem anotação,0.9357,0.0000,0.5896,0.2812,0.6812,0.3743,R,colete laranja de costas
+safety-vest_sem_anotacao,26,pexels-photo-15923439,safety-vest,objeto sem anotação,0.9280,0.0000,0.5984,0.4795,0.6435,0.5878,R,colete verde
+safety-vest_sem_anotacao,27,pexels-photo-14053429,safety-vest,objeto sem anotação,0.9253,0.0000,0.5796,0.1572,0.6555,0.2382,D,"cena escura, laranja parcial"
+safety-vest_sem_anotacao,28,pexels-photo-7517928,safety-vest,objeto sem anotação,0.9241,0.0000,0.2271,0.2379,0.5806,0.6210,R,colete amarelo com faixas
+safety-vest_sem_anotacao,29,pexels-photo-9272138,safety-vest,objeto sem anotação,0.9222,0.0000,0.5814,0.3900,0.6921,0.5131,R,colete laranja com faixas
+safety-vest_sem_anotacao,30,pexels-photo-16611091,safety-vest,objeto sem anotação,0.9187,0.0000,0.0303,0.6220,0.0958,0.6755,R,colete laranja
+safety-vest_sem_anotacao,31,pexels-photo-4254162,safety-vest,objeto sem anotação,0.9186,0.0000,0.5941,0.5220,0.8559,0.7808,R,colete amarelo
+safety-vest_sem_anotacao,32,pexels-photo-15483316,safety-vest,objeto sem anotação,0.9182,0.0000,0.3645,0.2903,0.4827,0.4009,R,colete em técnico na torre
+safety-vest_sem_anotacao,33,pexels-photo-5493671,safety-vest,objeto sem anotação,0.9159,0.0000,0.4420,0.1306,0.6032,0.3162,N,colete marrom sem faixas
+safety-vest_sem_anotacao,34,pexels-photo-15923439,safety-vest,objeto sem anotação,0.9153,0.0000,0.5534,0.4875,0.5967,0.5960,R,colete verde
+safety-vest_sem_anotacao,35,pexels-photo-4956910,safety-vest,objeto sem anotação,0.9120,0.0000,0.1604,0.1922,0.2180,0.2984,R,colete laranja com faixas amarelas
+safety-vest_sem_anotacao,36,pexels-photo-14189335,safety-vest,objeto sem anotação,0.9108,0.0000,0.3126,0.4438,0.7046,0.9997,D,"colete claro em foto preto e branco, sem faixas visíveis"
+safety-vest_sem_anotacao,37,pexels-photo-4254172,safety-vest,objeto sem anotação,0.9107,0.0000,0.6902,0.6203,0.7242,0.7167,R,colete amarelo
+safety-vest_sem_anotacao,38,pexels-photo-14989326,safety-vest,objeto sem anotação,0.9093,0.0000,0.2867,0.3832,0.3512,0.4485,R,colete laranja atrás da palmeira
+safety-vest_sem_anotacao,39,pexels-photo-9300985,safety-vest,objeto sem anotação,0.9079,0.0000,0.4747,0.3067,0.5194,0.3806,R,colete laranja
+safety-vest_sem_anotacao,40,pexels-photo-16611091,safety-vest,objeto sem anotação,0.9071,0.0000,0.1142,0.6190,0.1605,0.6772,R,colete laranja
+safety-vest_sem_anotacao,41,pexels-photo-4276427,safety-vest,objeto sem anotação,0.9050,0.0000,0.3972,0.5034,0.4428,0.5522,R,colete amarelo com faixas laranja de costas
+safety-vest_sem_anotacao,42,pexels-photo-14367420,safety-vest,objeto sem anotação,0.9010,0.0000,0.6222,0.2175,0.7088,0.3797,R,colete amarelo e laranja com cinto
+safety-vest_sem_anotacao,43,pexels-photo-14008091,safety-vest,objeto sem anotação,0.8981,0.0000,0.4282,0.4775,0.6119,0.8265,D,camiseta de alta visibilidade
+safety-vest_sem_anotacao,44,pexels-photo-8488032,safety-vest,objeto sem anotação,0.8957,0.0000,0.4325,0.1447,1.0034,0.9673,R,colete amarelo
+safety-vest_sem_anotacao,45,pexels-photo-4254165,safety-vest,objeto sem anotação,0.8956,0.0000,0.6221,0.4168,0.8090,0.7966,R,colete amarelo
+safety-vest_sem_anotacao,46,pexels-photo-15190641,safety-vest,objeto sem anotação,0.8947,0.0000,0.2293,0.4906,0.2777,0.5837,N,colete salva-vidas
+safety-vest_sem_anotacao,47,pexels-photo-4134382,safety-vest,objeto sem anotação,0.8907,0.0000,0.3866,-0.0030,0.6682,0.1072,D,cortado na borda superior
+safety-vest_sem_anotacao,48,pexels-photo-8853499,safety-vest,objeto sem anotação,0.8897,0.0000,-0.0004,0.1003,0.0486,0.2300,N,laranja sem colete
+safety-vest_sem_anotacao,49,pexels-photo-15392937,safety-vest,objeto sem anotação,0.8895,0.0000,0.4532,0.3320,0.5389,0.4511,D,jaqueta de alta visibilidade
+safety-vest_sem_anotacao,50,pexels-photo-4254164,safety-vest,objeto sem anotação,0.8853,0.0000,0.6446,0.3699,0.8569,0.5153,R,"colete amarelo, parte baixa coberta pelo painel"
+safety-vest_sem_anotacao,51,pexels-photo-11581108,safety-vest,objeto sem anotação,0.8828,0.0000,0.3071,0.4547,0.3973,0.5985,D,camisa azul com faixa
+safety-vest_sem_anotacao,52,pexels-photo-4941980,safety-vest,objeto sem anotação,0.8815,0.0000,0.5381,0.3441,0.6055,0.5167,D,"foto preto e branco, peça clara"
+safety-vest_sem_anotacao,53,pexels-photo-10246146,safety-vest,objeto sem anotação,0.8807,0.0000,0.5082,0.4948,0.7639,0.9123,D,jaqueta de alta visibilidade
+safety-vest_sem_anotacao,54,pexels-photo-2383650,safety-vest,objeto sem anotação,0.8777,0.0000,0.5427,0.1224,0.5655,0.1583,R,colete laranja com faixas
+safety-vest_sem_anotacao,55,pexels-photo-4473402,safety-vest,objeto sem anotação,0.8773,0.0000,-0.0010,0.5306,0.4853,0.9993,N,mochila amarela
+safety-vest_sem_anotacao,56,pexels-photo-4473407,safety-vest,objeto sem anotação,0.8608,0.0000,0.1791,0.5993,0.5790,0.9995,N,mochila amarela
+safety-vest_sem_anotacao,57,pexels-photo-11739070,safety-vest,objeto sem anotação,0.8521,0.0000,0.3699,0.5074,0.4284,0.5529,D,jaqueta de alta visibilidade
+safety-vest_sem_anotacao,58,pexels-photo-4473405,safety-vest,objeto sem anotação,0.8424,0.0000,0.1162,0.4454,0.8177,1.0009,N,mochila amarela
+safety-vest_sem_anotacao,59,pexels-photo-2383650,safety-vest,objeto sem anotação,0.8411,0.0000,0.8078,0.4651,0.8288,0.5038,D,jaqueta de alta visibilidade
+safety-vest_sem_anotacao,60,pexels-photo-15483317,safety-vest,objeto sem anotação,0.8347,0.0000,0.3145,0.4618,0.3435,0.4908,R,colete em técnico na torre
+safety-vest_sem_anotacao,61,pexels-photo-9300985,safety-vest,objeto sem anotação,0.8324,0.0000,0.5920,0.5470,0.6383,0.5983,R,colete laranja com faixas de costas
+safety-vest_sem_anotacao,62,pexels-photo-15483316,safety-vest,objeto sem anotação,0.8260,0.0000,0.1033,0.4029,0.1345,0.4340,R,colete em técnico na torre
+safety-vest_sem_anotacao,63,pexels-photo-14053428,safety-vest,objeto sem anotação,0.8206,0.0000,0.5264,0.0429,0.5888,0.1490,D,desfocado
+safety-vest_sem_anotacao,64,construction-site-build-construction-work-159358,safety-vest,objeto sem anotação,0.8082,0.0000,0.3511,0.0501,0.3732,0.0762,D,desfocado
+safety-vest_sem_anotacao,65,pexels-photo-8961261,safety-vest,objeto sem anotação,0.7970,0.0000,0.3821,0.3098,0.4408,0.3376,R,"colete laranja com faixas, atrás do vidro"
+safety-vest_sem_anotacao,66,pexels-photo-13532460,safety-vest,objeto sem anotação,0.7888,0.0000,0.6665,0.3283,0.7214,0.4022,D,jaqueta de alta visibilidade
+safety-vest_sem_anotacao,67,pexels-photo-15190641,safety-vest,objeto sem anotação,0.7883,0.0000,0.3665,0.6183,0.4025,0.6768,N,colete salva-vidas
+safety-vest_sem_anotacao,68,pexels-photo-209719,safety-vest,objeto sem anotação,0.7819,0.0324,0.4704,0.5193,0.8290,0.9958,N,colete azul sem faixas
+safety-vest_sem_anotacao,69,pexels-photo-16547816,safety-vest,objeto sem anotação,0.7727,0.0000,0.8095,0.6377,0.8382,0.6592,R,colete laranja com faixa
+safety-vest_sem_anotacao,70,pexels-photo-4487447,safety-vest,objeto sem anotação,0.7692,0.0000,0.7083,0.4588,0.7732,0.4898,N,colete acolchoado
+safety-vest_sem_anotacao,71,pexels-photo-2383649,safety-vest,objeto sem anotação,0.7669,0.0000,0.4662,0.7046,0.5166,0.7946,D,jaqueta de alta visibilidade
+safety-vest_sem_anotacao,72,pexels-photo-13914845,safety-vest,objeto sem anotação,0.7662,0.0000,0.5115,0.8468,0.5667,0.8824,D,"escuro, fumaça"
+safety-vest_sem_anotacao,73,pexels-photo-14367420,safety-vest,objeto sem anotação,0.7662,0.0000,0.3929,0.3087,0.4811,0.4680,R,colete amarelo com cinto de costas
+safety-vest_sem_anotacao,74,pexels-photo-4473404,safety-vest,objeto sem anotação,0.7645,0.0000,0.0926,0.4694,0.5928,0.9993,N,mochila amarela
+safety-vest_sem_anotacao,75,pexels-photo-13532460,safety-vest,objeto sem anotação,0.7553,0.0000,0.5225,0.3299,0.5732,0.3997,D,jaqueta de alta visibilidade
+safety-vest_sem_anotacao,76,pexels-photo-14053428,safety-vest,objeto sem anotação,0.7462,0.0000,0.7425,0.1065,0.8152,0.1961,D,desfocado
+safety-vest_sem_anotacao,77,pexels-photo-6835299,safety-vest,objeto sem anotação,0.7421,0.0000,0.0003,-0.0003,0.4471,0.1520,N,manga de blusa
+safety-vest_sem_anotacao,78,pexels-photo-259984,safety-vest,objeto sem anotação,0.7319,0.0000,0.3467,0.2284,0.6838,0.6457,N,soldador
+safety-vest_sem_anotacao,79,pexels-photo-14989326,safety-vest,objeto sem anotação,0.7307,0.0000,0.3870,0.3642,0.4469,0.4040,R,colete laranja com faixa atrás das folhas
+safety-vest_sem_anotacao,80,pexels-photo-10871712,safety-vest,objeto sem anotação,0.7257,0.0000,0.3855,0.2695,0.6387,0.7044,D,jaqueta laranja de uniforme
+safety-vest_sem_anotacao,81,pexels-photo-7155793,safety-vest,objeto sem anotação,0.7247,0.0000,0.3940,0.2737,0.9156,0.9354,N,roupa de bombeiro
+safety-vest_sem_anotacao,82,pexels-photo-16547816,safety-vest,objeto sem anotação,0.7239,0.0000,0.7806,0.6453,0.8074,0.6602,D,"escuro, parcial"
+safety-vest_sem_anotacao,83,pexels-photo-8853507,safety-vest,objeto sem anotação,0.7235,0.1117,-0.0019,0.0126,0.2992,0.8444,D,cortado na borda
+safety-vest_sem_anotacao,84,pexels-photo-11739107,safety-vest,objeto sem anotação,0.7186,0.0000,0.8161,0.4694,0.8703,0.5663,D,preto e branco com névoa
+safety-vest_sem_anotacao,85,pexels-photo-2137670,safety-vest,objeto sem anotação,0.7172,0.0000,0.5655,0.4780,0.5772,0.5025,N,cinto de segurança amarelo
+safety-vest_sem_anotacao,86,pexels-photo-10871712,safety-vest,objeto sem anotação,0.7114,0.0000,0.6574,0.3083,0.8900,0.7364,D,"jaqueta laranja de uniforme, com faixa no braço"
+safety-vest_sem_anotacao,87,pexels-photo-11213214,safety-vest,objeto sem anotação,0.7083,0.0485,0.5005,0.4537,0.5106,0.5546,D,faixa estreita entre duas pessoas
+safety-vest_sem_anotacao,88,pexels-photo-14466335,safety-vest,objeto sem anotação,0.7064,0.0197,0.4098,0.4920,0.4347,0.5129,D,cobre o capacete laranja
+safety-vest_sem_anotacao,89,pexels-photo-2383650,safety-vest,objeto sem anotação,0.7063,0.0000,0.2154,0.0676,0.2266,0.0923,R,colete amarelo atrás da tábua
+safety-vest_sem_anotacao,90,pexels-photo-16547816,safety-vest,objeto sem anotação,0.7027,0.0000,0.7454,0.6484,0.7851,0.6799,R,colete amarelo com faixas laranja
+safety-vest_sem_confirmacao,1,pexels-photo-12032980,safety-vest,anotação sem confirmação,,0.0000,0.5637,0.6628,0.5959,0.7153,D,trabalhador atrás da tela de vergalhões
+safety-vest_sem_confirmacao,2,pexels-photo-12831620,safety-vest,anotação sem confirmação,,0.2506,-0.0000,0.8668,0.0139,0.8986,K,colete visível
+safety-vest_sem_confirmacao,3,pexels-photo-12831620,safety-vest,anotação sem confirmação,,0.0000,0.1215,0.7127,0.1263,0.7215,K,colete visível
+safety-vest_sem_confirmacao,4,pexels-photo-12831620,safety-vest,anotação sem confirmação,,0.0000,0.2087,0.7020,0.2127,0.7122,K,colete visível
+safety-vest_sem_confirmacao,5,pexels-photo-12831620,safety-vest,anotação sem confirmação,,0.0000,0.2197,0.7097,0.2248,0.7171,D,pessoa parcial de laranja
+safety-vest_sem_confirmacao,6,pexels-photo-12831620,safety-vest,anotação sem confirmação,,0.0287,0.5397,0.7182,0.5451,0.7262,K,colete visível
+safety-vest_sem_confirmacao,7,pexels-photo-12831620,safety-vest,anotação sem confirmação,,0.0404,0.5395,0.7089,0.5431,0.7157,K,colete visível
+safety-vest_sem_confirmacao,8,pexels-photo-12831620,safety-vest,anotação sem confirmação,,0.0002,0.5329,0.7012,0.5371,0.7103,K,colete visível
+safety-vest_sem_confirmacao,9,pexels-photo-12831620,safety-vest,anotação sem confirmação,,0.1435,0.5327,0.7168,0.5367,0.7231,K,colete visível
+safety-vest_sem_confirmacao,10,pexels-photo-12831620,safety-vest,anotação sem confirmação,,0.0000,0.5651,0.7275,0.5694,0.7360,K,colete visível
+safety-vest_sem_confirmacao,11,pexels-photo-12831620,safety-vest,anotação sem confirmação,,0.2534,0.5727,0.7141,0.5760,0.7220,K,colete visível
+safety-vest_sem_confirmacao,12,pexels-photo-12831620,safety-vest,anotação sem confirmação,,0.2900,0.6025,0.7218,0.6069,0.7322,K,colete visível
+safety-vest_sem_confirmacao,13,pexels-photo-12831620,safety-vest,anotação sem confirmação,,0.2739,0.6281,0.7240,0.6330,0.7314,K,colete visível
+safety-vest_sem_confirmacao,14,pexels-photo-12831620,safety-vest,anotação sem confirmação,,0.0000,0.7206,0.6883,0.7235,0.6968,K,colete visível
+safety-vest_sem_confirmacao,15,pexels-photo-12831620,safety-vest,anotação sem confirmação,,0.0000,0.6886,0.8654,0.6948,0.8731,K,colete visível
+safety-vest_sem_confirmacao,16,pexels-photo-12831620,safety-vest,anotação sem confirmação,,0.0000,0.8977,0.8196,0.9050,0.8287,K,colete visível
+safety-vest_sem_confirmacao,17,pexels-photo-12831620,safety-vest,anotação sem confirmação,,0.0000,0.9227,0.8117,0.9282,0.8183,K,colete visível
+safety-vest_sem_confirmacao,18,pexels-photo-12831620,safety-vest,anotação sem confirmação,,0.0000,0.9801,0.6965,0.9826,0.7026,K,colete visível
+safety-vest_sem_confirmacao,19,pexels-photo-12831620,safety-vest,anotação sem confirmação,,0.0000,0.1007,0.6880,0.1040,0.6963,K,colete visível
+safety-vest_sem_confirmacao,20,pexels-photo-12831620,safety-vest,anotação sem confirmação,,0.0000,0.6548,0.5902,0.6577,0.5970,K,colete visível
+safety-vest_sem_confirmacao,21,pexels-photo-13121713,safety-vest,anotação sem confirmação,,0.0000,0.1984,0.8279,0.3234,0.8998,X,"caixa sobre o sapato, sem colete (erro no XML original)"
+safety-vest_sem_confirmacao,22,pexels-photo-13376117,safety-vest,anotação sem confirmação,,0.0000,0.6732,0.6878,0.6775,0.6973,K,colete visível
+safety-vest_sem_confirmacao,23,pexels-photo-13376117,safety-vest,anotação sem confirmação,,0.0745,0.7000,0.5743,0.7058,0.5816,K,colete visível
+safety-vest_sem_confirmacao,24,pexels-photo-13376117,safety-vest,anotação sem confirmação,,0.0000,0.6200,0.5349,0.6237,0.5411,D,"peça vermelha, pode ser jaqueta"
+safety-vest_sem_confirmacao,25,pexels-photo-13376117,safety-vest,anotação sem confirmação,,0.0000,0.6840,0.3679,0.6887,0.3752,K,colete visível
+safety-vest_sem_confirmacao,26,pexels-photo-13376117,safety-vest,anotação sem confirmação,,0.0000,0.7336,0.3888,0.7372,0.3968,K,colete visível
+safety-vest_sem_confirmacao,27,pexels-photo-17410739,safety-vest,anotação sem confirmação,,0.0000,0.7969,0.6034,0.8079,0.6190,K,colete visível
+safety-vest_sem_confirmacao,28,pexels-photo-17886376,safety-vest,anotação sem confirmação,,0.0000,0.9475,0.5783,0.9583,0.5900,D,"atrás do guarda-corpo, parcial"
+safety-vest_sem_confirmacao,29,pexels-photo-6595779,safety-vest,anotação sem confirmação,,0.0000,0.3383,0.8024,0.3448,0.8117,K,colete visível
+safety-vest_sem_confirmacao,30,pexels-photo-6595779,safety-vest,anotação sem confirmação,,0.0000,0.4080,0.8425,0.4123,0.8534,K,colete visível
+safety-vest_sem_confirmacao,31,pexels-photo-6595779,safety-vest,anotação sem confirmação,,0.0000,0.4251,0.7835,0.4303,0.7941,K,colete visível
