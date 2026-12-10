@@ -31,6 +31,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--min-score", type=float, default=0.01)
     parser.add_argument("--classes", nargs="+", default=None, help="só estas classes (padrão: todas)")
     parser.add_argument("--limit", type=int, default=None)
+    parser.add_argument("--pause", type=float, default=0.0,
+                        help="segundos de espera entre imagens, para a GPU esfriar em rodadas longas")
     return parser.parse_args()
 
 
@@ -104,6 +106,7 @@ def main() -> None:
             timing, mode="a", header=not timing.exists(), index=False, lineterminator="\n")
         if count % 100 == 0 or count == len(remaining):
             print(f"  {count}/{len(remaining)}", flush=True)
+        time.sleep(args.pause)
     print(f"pico de VRAM: {torch.cuda.max_memory_allocated() / 2**20:.0f} MiB")
 
 
