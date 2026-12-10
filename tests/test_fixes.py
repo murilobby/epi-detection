@@ -43,6 +43,21 @@ def test_add_refuses_a_duplicate_of_an_existing_annotation():
         apply_fixes(LABELS, fixes)
 
 
+def test_add_refuses_a_duplicate_of_another_addition():
+    fixes = pd.DataFrame([fix("add", "helmet", [0.80, 0.10, 0.90, 0.30]),
+                          fix("add", "helmet", [0.81, 0.11, 0.90, 0.30])])
+    with pytest.raises(ValueError, match="repete"):
+        apply_fixes(LABELS, fixes)
+
+
+def test_replacing_a_box_does_not_depend_on_row_order():
+    # Trocar o colete por uma caixa ajustada: o acréscimo vem antes da remoção no CSV.
+    fixes = pd.DataFrame([fix("add", "safety-vest", [0.36, 0.31, 0.66, 0.62]),
+                          fix("remove", "safety-vest", [0.35, 0.30, 0.65, 0.60])])
+    result = apply_fixes(LABELS, fixes)
+    np.testing.assert_allclose(result, [*LABELS[:2], [3, 0.51, 0.465, 0.30, 0.31]])
+
+
 def test_fixes_apply_to_an_image_without_annotations():
     fixes = pd.DataFrame([fix("add", "safety-vest", [0.1, 0.1, 0.3, 0.4])])
     result = apply_fixes(np.zeros((0, 5)), fixes)

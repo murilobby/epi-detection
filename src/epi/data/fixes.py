@@ -2,7 +2,7 @@
 
 Cada correção é uma linha de um CSV com a imagem, a ação (`add` ou `remove`), a classe, a caixa
 normalizada (x0, y0, x1, y1) e o motivo. Uma remoção precisa casar com exatamente uma anotação da
-mesma classe; um acréscimo não pode repetir uma anotação que já existe.
+mesma classe; um acréscimo não pode repetir uma anotação que já existe nem outro acréscimo.
 """
 
 from __future__ import annotations
@@ -49,22 +49,28 @@ def labels_to_xyxy(labels: np.ndarray) -> np.ndarray:
 
 def apply_fixes(labels: np.ndarray, fixes: pd.DataFrame, min_iou: float = 0.9,
                 max_duplicate_iou: float = 0.5) -> np.ndarray:
-    """Aplica as correções de uma imagem às linhas YOLO (classe, cx, cy, w, h) e devolve as novas linhas."""
+    """Aplica as correções de uma imagem às linhas YOLO (classe, cx, cy, w, h) e devolve as novas linhas.
+
+    As remoções vêm antes dos acréscimos, e cada acréscimo é comparado com o que sobrou e com os
+    acréscimos anteriores; assim a ordem das linhas no CSV não muda o resultado.
+    """
     labels = labels.reshape(-1, 5)
     keep = np.ones(len(labels), dtype=bool)
     added = []
+    fixes = fixes.sort_values("action", key=lambda action: action != "remove", kind="stable")
     for fix in fixes.itertuples(index=False):
         class_id = CLASSES.index(fix.class_name)
         box = np.array([[fix.x0, fix.y0, fix.x1, fix.y1]], dtype=float)
-        same_class = labels[:, 0] == class_id
-        iou = iou_matrix(box, labels_to_xyxy(labels))[0] if len(labels) else np.zeros(0)
         if fix.action == "remove":
-            hits = np.flatnonzero(same_class & keep & (iou >= min_iou))
+            iou = iou_matrix(box, labels_to_xyxy(labels))[0] if len(labels) else np.zeros(0)
+            hits = np.flatnonzero((labels[:, 0] == class_id) & keep & (iou >= min_iou))
             if len(hits) != 1:
                 raise ValueError(f"{fix.stem}: remover {fix.class_name} casa com {len(hits)} anotações")
             keep[hits[0]] = False
         else:
-            if np.any(same_class & (iou >= max_duplicate_iou)):
+            current = np.vstack([labels[keep], np.array(added, dtype=float).reshape(-1, 5)])
+            iou = iou_matrix(box, labels_to_xyxy(current))[0] if len(current) else np.zeros(0)
+            if np.any((current[:, 0] == class_id) & (iou >= max_duplicate_iou)):
                 raise ValueError(f"{fix.stem}: {fix.class_name} acrescentado repete uma anotação existente")
             x0, y0, x1, y1 = box[0]
             added.append([class_id, (x0 + x1) / 2, (y0 + y1) / 2, x1 - x0, y1 - y0])
