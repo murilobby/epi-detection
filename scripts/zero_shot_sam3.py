@@ -22,23 +22,31 @@ from transformers import Sam3Model, Sam3Processor
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--split", choices=("val", "test"), required=True)
+    parser.add_argument("--split", choices=("train", "val", "test"), required=True)
     parser.add_argument("--dataset", type=Path, default=Path("data/processed/sh17_epi"))
     parser.add_argument("--prompts", type=Path, default=Path("configs/sam3_prompts.yaml"))
     parser.add_argument("--chosen", type=Path, default=None, help="JSON com o pedido escolhido para cada classe")
     parser.add_argument("--out", type=Path, default=Path("runs/sam3/zero_shot"))
     parser.add_argument("--model", default="facebook/sam3")
     parser.add_argument("--min-score", type=float, default=0.01)
+    parser.add_argument("--classes", nargs="+", default=None, help="só estas classes (padrão: todas)")
     parser.add_argument("--limit", type=int, default=None)
+    parser.add_argument("--pause", type=float, default=0.0,
+                        help="segundos de espera entre imagens, para a GPU esfriar em rodadas longas")
     return parser.parse_args()
 
 
 def load_prompts(args: argparse.Namespace) -> list[tuple[str, str]]:
     if args.chosen:
         chosen = json.loads(args.chosen.read_text(encoding="utf-8"))["prompts"]
-        return list(chosen.items())
-    config = yaml.safe_load(args.prompts.read_text(encoding="utf-8"))
-    return [(class_name, prompt) for class_name, prompts in config.items() for prompt in prompts]
+        prompts = list(chosen.items())
+    else:
+        config = yaml.safe_load(args.prompts.read_text(encoding="utf-8"))
+        prompts = [(class_name, prompt) for class_name, items in config.items() for prompt in items]
+    unknown = set(args.classes or []) - {c for c, _ in prompts}
+    if unknown:
+        raise SystemExit(f"classes sem pedido: {sorted(unknown)}")
+    return [(c, p) for c, p in prompts if args.classes is None or c in args.classes]
 
 
 def encode_prompts(model: Sam3Model, processor: Sam3Processor, prompts: list[tuple[str, str]]) -> list[dict]:
@@ -98,6 +106,7 @@ def main() -> None:
             timing, mode="a", header=not timing.exists(), index=False, lineterminator="\n")
         if count % 100 == 0 or count == len(remaining):
             print(f"  {count}/{len(remaining)}", flush=True)
+        time.sleep(args.pause)
     print(f"pico de VRAM: {torch.cuda.max_memory_allocated() / 2**20:.0f} MiB")
 
 

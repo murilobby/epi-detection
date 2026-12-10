@@ -18,8 +18,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
-import shutil
 import time
 from pathlib import Path
 
@@ -30,6 +28,7 @@ from PIL import Image
 from transformers import Sam3TrackerModel, Sam3TrackerProcessor
 
 from epi.data.convert import CLASSES
+from epi.data.files import link_images
 from epi.eval.matching import iou_matrix
 from epi.seg.polygons import box_polygon, mask_box, mask_iou, mask_to_polygons, merge_polygons, polygon_mask, \
     yolo_seg_line
@@ -141,20 +140,6 @@ def segment_image(model, processor, stem: str, split: str, args: argparse.Namesp
                          "sam_presence": float(presence[k]), **checks})
     (args.out / "labels" / f"{stem}.txt").write_text("".join(f"{line}\n" for line in lines), newline="\n")
     return rows, seconds
-
-
-def link_images(dataset: Path, out: Path) -> None:
-    """Liga as imagens na pasta nova sem copiar, para o Ultralytics achar `labels/` ao lado de `images/`."""
-    (out / "images").mkdir(parents=True, exist_ok=True)
-    for source in (dataset / "images").glob("*.jpg"):
-        target = out / "images" / source.name
-        if not target.exists():
-            try:
-                os.link(source, target)
-            except OSError:
-                shutil.copy2(source, target)
-    for split in ("train", "val", "test"):
-        shutil.copy2(dataset / f"{split}.txt", out / f"{split}.txt")
 
 
 def main() -> None:
