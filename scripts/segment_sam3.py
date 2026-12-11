@@ -30,8 +30,15 @@ from transformers import Sam3TrackerModel, Sam3TrackerProcessor
 from epi.data.convert import CLASSES
 from epi.data.files import link_images
 from epi.eval.matching import iou_matrix
-from epi.seg.polygons import box_polygon, mask_box, mask_iou, mask_to_polygons, merge_polygons, polygon_mask, \
-    yolo_seg_line
+from epi.seg.polygons import (
+    box_polygon,
+    mask_box,
+    mask_iou,
+    mask_to_polygons,
+    merge_polygons,
+    polygon_mask,
+    yolo_seg_line,
+)
 
 DTYPES = {"float32": torch.float32, "bfloat16": torch.bfloat16, "float16": torch.float16}
 # Classe -> índice da máscara alternativa usada no lugar da máscara única (ver o texto do módulo).

@@ -10,3 +10,7 @@ license = "AGPL-3.0-only"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"

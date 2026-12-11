@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import statistics
 import time
 from collections import defaultdict
 from pathlib import Path
@@ -171,7 +170,6 @@ def transitions(frames: pd.DataFrame, column: str) -> int:
 
 
 def summarize(frames: pd.DataFrame, timings_ms: np.ndarray, meta: dict, cfg: dict) -> dict:
-    fps = meta["fps_video"]
     steady = timings_ms[WARMUP_FRAMES:]
     stages = ("decode", "model", "track_and_ppe", "draw_and_write")
     medians = {stage: round(float(np.median(steady[:, k])), 2) for k, stage in enumerate(stages)}
